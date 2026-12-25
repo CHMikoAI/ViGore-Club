@@ -6,6 +6,7 @@ import InquiryForm from "@/components/InquiryForm";
 import ProjectsCta from "@/components/ProjectsCta";
 import Reveal from "@/components/Reveal";
 import StatusChip from "@/components/StatusChip";
+import StructuredData from "@/components/StructuredData";
 import { ArrowLink, Container, Section, SectionHeader } from "@/components/ui";
 import {
   formatDate,
@@ -15,6 +16,7 @@ import {
   sortedUpdates,
 } from "@/content/projects";
 import { galleryPhotos } from "@/lib/images";
+import { projectData } from "@/lib/structuredData";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -28,7 +30,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = getProject(slug);
   if (!project || !hasPage(project)) return {};
 
-  return { title: project.title, description: project.summary };
+  return {
+    title: project.seo?.title ?? project.title,
+    description: project.seo?.description ?? project.summary,
+  };
 }
 
 /**
@@ -57,6 +62,8 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <>
+      <StructuredData data={projectData(project)} />
+
       {/* ── Kopf ─────────────────────────────────────────────────────────
           Knapper als die anderen Seitenköpfe: der Rückweg „Alle Projekte"
           steht schon über der Marke, da darf oben nicht noch viel Luft sein. */}
@@ -93,7 +100,7 @@ export default async function ProjectPage({ params }: Params) {
           {/* Ohne Einblenden: das Kopfbild ist das Erste, was man sieht. */}
           <Figure
             src={project.heroWide ?? project.hero}
-            alt={project.title}
+            alt={project.heroAlt ?? project.title}
             ratio="21/9"
             priority
             reveal={false}
@@ -162,7 +169,11 @@ export default async function ProjectPage({ params }: Params) {
 
             <Reveal delay={160}>
               <dl className="mx-auto mt-12 flex max-w-3xl flex-wrap justify-center gap-x-16 gap-y-8 border-y border-line py-8 text-center">
-                {project.order.facts.map((fact) => (
+                {[
+                  { label: "Gebinde", value: project.order.pack },
+                  { label: "Preis", value: `${project.order.price} Franken` },
+                  { label: "Lieferung", value: project.order.delivery },
+                ].map((fact) => (
                   <div key={fact.label} className="max-w-[16rem]">
                     <dt className="eyebrow">{fact.label}</dt>
                     <dd className="display-4 mt-2">{fact.value}</dd>

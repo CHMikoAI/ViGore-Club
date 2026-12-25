@@ -46,11 +46,11 @@ function isLandscape(src: string): boolean {
  */
 export function galleryPhotos(images: Photo[], context: string): GalleryPhoto[] {
   return images.map((image, i) => {
-    const { src, caption } = photoOf(image);
+    const { src, caption, alt } = photoOf(image);
     return {
       src,
       caption,
-      alt: caption ?? `${context} – Bild ${i + 1}`,
+      alt: alt ?? caption ?? `${context} – Bild ${i + 1}`,
       exists: imageExists(src),
       landscape: isLandscape(src),
     };

@@ -38,6 +38,14 @@
  *   { src: "/images/projekte/most/2026-09-05-01.jpg", caption: "Ganz oben." }
  * Die Unterschrift steht unter dem Bild und in der Vergrösserung.
  *
+ * Dazu gehört ein `alt`: nüchtern beschreiben, was auf dem Bild zu sehen ist,
+ * ohne Witz. Das liest Google für die Bildersuche und wer nicht sehen kann.
+ *
+ * ── Google ────────────────────────────────────────────────────────────────
+ * `seo` ist der Eintrag im Suchresultat: ein Titel mit den Wörtern, nach denen
+ * man sucht (höchstens 45 Zeichen, „– ViGORE Club" kommt dazu), und zwei Sätze
+ * Beschreibung (höchstens 155 Zeichen). Auf der Seite selbst steht es nirgends.
+ *
  * ── Ein Tag in Teilen ──────────────────────────────────────────────────────
  * Ein Update kann mit `parts` in Abschnitte gegliedert werden – etwa Vormittag
  * und Nachmittag. Jeder Teil hat Titel, Absätze und eigene Bilder; so stehen
@@ -53,11 +61,11 @@ export const STATUS_LABELS: Record<ProjectStatus, string> = {
   "coming-soon": "In Planung",
 };
 
-/** Ein Bild – nur der Pfad, oder Pfad mit Unterschrift. */
-export type Photo = string | { src: string; caption?: string };
+/** Ein Bild – nur der Pfad, oder Pfad mit Unterschrift und Beschreibung. */
+export type Photo = string | { src: string; caption?: string; alt?: string };
 
 /** Bringt beide Schreibweisen eines Bildes auf dieselbe Form. */
-export function photoOf(photo: Photo): { src: string; caption?: string } {
+export function photoOf(photo: Photo): Exclude<Photo, string> {
   return typeof photo === "string" ? { src: photo } : photo;
 }
 
@@ -87,8 +95,12 @@ export type Project = {
   status: ProjectStatus;
   /** Der Satz auf der Karte in der Übersicht. */
   summary: string;
+  /** Titel und Beschreibung im Suchresultat. Fehlt es, gelten title und summary. */
+  seo?: { title: string; description: string };
   /** Kopfbild. Fehlt es bei einem angeteaserten Projekt, zeigt die Karte `teaser`. */
   hero?: string;
+  /** Was auf dem Kopfbild zu sehen ist. Fehlt es, gilt der Titel. */
+  heroAlt?: string;
   /**
    * Das Kopfbild fertig auf 21:9 zugeschnitten, für die Projektseite. Freiwillig:
    * Fehlt es, wird `hero` genommen – dann lädt der Browser aber auch die Teile
@@ -111,12 +123,16 @@ export type Project = {
   facts: { label: string; value: string }[];
   /**
    * Nur, wenn es etwas zu bestellen gibt (der Most). Dann bekommt die Seite
-   * einen Abschnitt mit Bestellformular; `facts` steht darin als Reihe über
-   * dem Formular – Gebinde, Preis, Lieferung.
+   * einen Abschnitt mit Bestellformular; Gebinde, Preis und Lieferung stehen
+   * darin als Reihe über dem Formular. Solange der Status "erhaeltlich" ist,
+   * bekommt auch Google Produkt und Preis.
    */
   order?: {
     lede: string;
-    facts: { label: string; value: string }[];
+    pack: string;
+    /** In Franken. */
+    price: number;
+    delivery: string;
   };
   /** Was seither passiert ist. Neueste zuerst – die Sortierung macht der Code. */
   updates: Update[];
@@ -133,7 +149,15 @@ export const projects: Project[] = [
     summary:
       "Wir haben Haselnusssträucher gepflanzt, an deren Wurzeln irgendwann " +
       "Trüffel wachsen sollen. Irgendwann heisst: in ein paar Jahren.",
+    seo: {
+      title: "Trüffelplantage in Graubünden",
+      description:
+        "Trüffel anbauen in Graubünden: Im April 2026 haben wir mit Trüffelpilz " +
+        "geimpfte Haselnusssträucher gepflanzt. Hier steht, wie es seither läuft.",
+    },
     hero: "/images/projekte/trueffelplantage/hero.jpg",
+    heroAlt:
+      "Trüffelplantage in Graubünden: junge Haselnusssträucher im weissen Schutzvlies auf einer Wiese",
     heroWide: "/images/projekte/trueffelplantage/hero-breit.jpg",
     intro: "Unser erstes Projekt, und gleich eines, bei dem jahrelang nichts passiert.",
     about: [
@@ -162,14 +186,17 @@ export const projects: Project[] = [
         images: [
           {
             src: "/images/projekte/trueffelplantage/2026-10-10-01.jpg",
+            alt: "Junge Haselnusssträucher im weissen Schutzvlies auf einer Wiese im Herbst",
             caption: "Die Plantage im Oktober, kurz vor der Winterpause.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-10-10-02.jpg",
+            alt: "Ein Mann im karierten Hemd jätet neben einem Haselnussstrauch im Vlies, ein zweiter arbeitet dahinter",
             caption: "Jäten geht auf den Rücken, der Strauch weiss es hoffentlich zu schätzen.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-10-10-03.jpg",
+            alt: "Junger Haselnussstrauch zwischen Pfählen, um den Stamm liegt eine Kokosscheibe",
             caption: "Kokosscheibe drauf, fertig. Bis im Frühling.",
           },
         ],
@@ -184,6 +211,7 @@ export const projects: Project[] = [
         images: [
           {
             src: "/images/projekte/trueffelplantage/2026-08-08-01.jpg",
+            alt: "Ein Mann giesst einen Haselnussstrauch im Schutzvlies, die Wiese ist braun und trocken",
             caption: "Beim eigenen Strauch wird gern etwas grosszügiger gegossen.",
           },
         ],
@@ -198,10 +226,12 @@ export const projects: Project[] = [
         images: [
           {
             src: "/images/projekte/trueffelplantage/2026-07-11-01.jpg",
+            alt: "Trüffelplantage im Sommer: Haselnusssträucher im Schutzvlies auf einer Wiese am Waldrand",
             caption: "Die Sträucher im Vlies, zwei von uns beim Nachschauen.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-07-11-02.jpg",
+            alt: "Zwei Männer beugen sich mit der Giesskanne über einen Haselnussstrauch im Schutzvlies",
             caption: "Kurze Kontrolle, ob er noch lebt. Tut er.",
           },
         ],
@@ -216,10 +246,12 @@ export const projects: Project[] = [
         images: [
           {
             src: "/images/projekte/trueffelplantage/2026-05-14-01.jpg",
+            alt: "Blick ins weisse Vlies, darin die grünen Blätter eines jungen Haselnussstrauchs",
             caption: "Blick ins Zelt: Er treibt aus.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-05-14-02.jpg",
+            alt: "Zwei Männer auf einer blühenden Hangwiese zwischen Haselnusssträuchern im Schutzvlies",
             caption: "Einer kontrolliert, einer pflückt Blumen.",
           },
         ],
@@ -235,22 +267,27 @@ export const projects: Project[] = [
         images: [
           {
             src: "/images/projekte/trueffelplantage/2026-04-04-01.jpg",
+            alt: "Spaten, Metallpfähle, Vlies und ein Korb mit Material liegen zum Pflanzen bereit",
             caption: "Alles dabei. Jetzt müssten wir nur noch wissen, wie es geht.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-04-04-02.jpg",
+            alt: "Zwei Männer pflanzen einen jungen Haselnussstrauch",
             caption: "Einer gräbt, einer hält, einer fotografiert.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-04-04-03.jpg",
+            alt: "Frisch gepflanzter Haselnussstrauch mit Etikett zwischen Metallpfählen",
             caption: "Der erste steht. Das Etikett haben wir vorsichtshalber drangelassen.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-04-04-04.jpg",
+            alt: "Selfie von drei Clubmitgliedern nach dem Pflanzen, mit blauer Giesskanne",
             caption: "Geschafft. Die Giesskanne durfte mit aufs Bild.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-04-04-05.jpg",
+            alt: "Frische grüne Blätter an einem jungen Haselnussstrauch",
             caption: "Die ersten Blätter. Wir nehmen das als Kompliment.",
           },
         ],
@@ -267,7 +304,15 @@ export const projects: Project[] = [
     summary:
       "Am Morgen Äpfel aufgelesen, am Nachmittag gepresst. Den Most kannst du " +
       "kaufen, das Geld geht in die Clubkasse.",
+    seo: {
+      title: "Most kaufen, von Hand gepresst",
+      description:
+        "Äpfel selber aufgelesen und in der Mosterei von Hand gepresst. Bestell " +
+        "unseren Most im 5-Liter-Container, das Geld geht in die Clubkasse.",
+    },
     hero: "/images/projekte/most/hero.jpg",
+    heroAlt:
+      "Clubmitglied in roter Schürze vor der grünen Obstpresse in der Mosterei",
     heroWide: "/images/projekte/most/hero-breit.jpg",
     intro:
       "Am Morgen noch am Baum, am Abend schon im Beutel.",
@@ -285,11 +330,9 @@ export const projects: Project[] = [
       lede:
         "Es hat nur noch wenige. Sag uns, wie viele du willst, und wir melden " +
         "uns bei dir. Vorauszahlen musst du nichts.",
-      facts: [
-        { label: "Gebinde", value: "5-Liter-Container" },
-        { label: "Preis", value: "20 Franken" },
-        { label: "Lieferung", value: "Nach Hause, wenn du in der Nähe wohnst" },
-      ],
+      pack: "5-Liter-Container",
+      price: 20,
+      delivery: "Nach Hause, wenn du in der Nähe wohnst",
     },
     updates: [
       {
@@ -312,6 +355,7 @@ export const projects: Project[] = [
         images: [
           {
             src: "/images/projekte/most/2026-09-08-01.jpg",
+            alt: "Drei Kartons Most neben einem Bündner Steinbock aus Metall im Pflasterboden",
             caption: "Der Steinbock passt auf die Kisten auf.",
           },
         ],
@@ -336,14 +380,17 @@ export const projects: Project[] = [
             images: [
               {
                 src: "/images/projekte/most/2026-09-05-01.jpg",
+                alt: "Ein Mann pflückt auf der Leiter Äpfel, zwei schauen von unten zu",
                 caption: "Einer pflückt, zwei wissen es besser.",
               },
               {
                 src: "/images/projekte/most/2026-09-05-02.jpg",
+                alt: "Apfelbaum mit Leitern auf einer Wiese, dahinter Häuser und bewaldete Hügel",
                 caption: "Arbeitsplatz mit Aussicht.",
               },
               {
                 src: "/images/projekte/most/2026-09-05-03.jpg",
+                alt: "Holzkisten voller roter und gelber Mostäpfel",
                 caption: "Schön sein mussten die Äpfel zum Glück nicht.",
               },
             ],
@@ -358,14 +405,17 @@ export const projects: Project[] = [
             images: [
               {
                 src: "/images/projekte/most/2026-09-05-06.jpg",
+                alt: "Grüne Obstpresse mit Schwungrad in der Mosterei",
                 caption: "Die Presse, bevor wir drankamen.",
               },
               {
                 src: "/images/projekte/most/2026-09-05-07.jpg",
+                alt: "Gemahlene Äpfel werden in der Mosterei zum Pressen in ein Tuch gepackt",
                 caption: "Die gemahlenen Äpfel kommen ins Tuch. Handschuhe empfohlen.",
               },
               {
                 src: "/images/projekte/most/2026-09-05-09.jpg",
+                alt: "Holzkisten voller Beutel mit frisch gepresstem Most",
                 caption: "Fertig. Und ja, wir haben schon probiert.",
               },
             ],
@@ -414,6 +464,18 @@ export function sortedUpdates(project: Project): Update[] {
 /** Datum des jüngsten Updates – für die Projektkarte. Null, wenn es keins gibt. */
 export function lastUpdatedAt(project: Project): string | null {
   return sortedUpdates(project)[0]?.date ?? null;
+}
+
+/** Alle Bilder eines Projekts, Kopfbild zuerst – für die Sitemap. */
+export function allPhotos(project: Project): string[] {
+  const photos = sortedUpdates(project).flatMap((update) => [
+    ...update.images,
+    ...(update.parts ?? []).flatMap((part) => part.images),
+  ]);
+  return [
+    ...(project.hero ? [project.hero] : []),
+    ...photos.map((photo) => photoOf(photo).src),
+  ];
 }
 
 /** „6. September 2026" – wie man ein Datum auf Deutsch schreibt. */

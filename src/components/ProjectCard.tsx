@@ -43,7 +43,7 @@ export default function ProjectCard({
             <div className={linked ? "card-zoom" : "grayscale"}>
               <Figure
                 src={project.hero}
-                alt={project.title}
+                alt={project.heroAlt ?? project.title}
                 ratio="4/5"
                 reveal={false}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 21rem"

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import ContactHeader from "@/components/ContactHeader";
 import ContactTabs from "@/components/ContactTabs";
 import Reveal from "@/components/Reveal";
-import { Container, Section, SectionHeader } from "@/components/ui";
+import { Container, Section } from "@/components/ui";
 import { site } from "@/content/site";
 
 /**
@@ -19,12 +20,7 @@ export default function ContactLayout({ children }: { children: ReactNode }) {
   return (
     <Section band="cream" className="!pt-16 md:!pt-24">
       <Container>
-        <SectionHeader
-          as="h1"
-          label="Kontakt"
-          heading="Schreib uns."
-          lede="Du willst mitmachen, hast eine Frage oder findest, wir machen das mit den Trüffeln falsch? Hier bist du richtig."
-        />
+        <ContactHeader />
 
         {/* Direkter Draht und Standort als Reihe über dem Formular. Auf
             dieselbe Breite begrenzt wie das Formular darunter (max-w-3xl),

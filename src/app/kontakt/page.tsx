@@ -4,7 +4,8 @@ import InquiryForm from "@/components/InquiryForm";
 export const metadata: Metadata = {
   title: "Kontakt",
   description:
-    "Interesse am ViGORE Club oder eine Frage zu einem Projekt? Schreib uns.",
+    "Interesse am ViGORE Club in Chur, eine Frage zu einem Projekt oder ein " +
+    "Trüffeltipp? Schreib uns, wir lesen alles selbst.",
 };
 
 /**

@@ -48,7 +48,8 @@ einen Eintrag ergänzen:
   images: [
     "/images/projekte/trueffelplantage/2026-11-14-01.jpg",
     { src: "/images/projekte/trueffelplantage/2026-11-14-02.jpg",
-      caption: "Was auf dem Bild zu sehen ist." },   // mit Bildunterschrift
+      caption: "Die Bildunterschrift.",               // steht unter dem Bild
+      alt: "Was auf dem Bild zu sehen ist" },         // für Google und Blinde
   ],
 }
 ```
@@ -201,7 +202,18 @@ fälschlich hängen bleibt, sieht die Fehlermeldung mit eurer Mailadresse.
 
 `/sitemap.xml` und `/robots.txt` entstehen von selbst aus `src/app/sitemap.ts`
 und `src/app/robots.ts`; neue Projekte kommen automatisch dazu. Die Angaben zum
-Club (Name, Logo, Ort) stehen in `src/components/StructuredData.tsx`.
+Club (Name, Logo, Ort) sowie Preis und Produkt beim Most liefert
+`src/lib/structuredData.ts` aus den Inhaltsdateien.
+
+Wenn ihr etwas Neues schreibt, helfen drei Dinge:
+
+- **Titel und Beschreibung** im Suchresultat: beim Projekt unter `seo`, bei den
+  übrigen Seiten oben in der `page.tsx`. Jede Seite braucht eigene, mit den
+  Wörtern, nach denen man sucht. Der Witz darf auf der Seite stehen.
+- **Bilder beschreiben:** `alt` sagt nüchtern, was zu sehen ist, die
+  Unterschrift darf frech sein.
+- **Updates schreiben.** Das ist das Wirksamste: Google merkt, ob eine Seite
+  lebt.
 
 Einmal von Hand nötig: in der [Google Search
 Console](https://search.google.com/search-console) unter «Sitemaps» die Adresse

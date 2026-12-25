@@ -6,9 +6,9 @@
 export const site = {
   name: "ViGORE Club",
   /* Wird als <title>-Zusatz und in der Suchmaschine verwendet. */
-  tagline: "Männerclub in Graubünden",
+  tagline: "Männerclub in Chur, Graubünden",
   description:
-    "Männerclub aus Graubünden. Wir pflanzen Trüffel, pressen Most und lernen " +
+    "Männerclub in Chur, Graubünden. Wir pflanzen Trüffel, pressen Most und lernen " +
     "uns dabei besser kennen als an jedem Stammtisch.",
   /* Ohne www – so ist die Domain auf Vercel als Hauptadresse eingetragen;
      www leitet dorthin um, sobald es dort ebenfalls hinzugefügt ist. */

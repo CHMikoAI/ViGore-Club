@@ -27,7 +27,9 @@ export default function LatestUpdate({ number }: { number?: string }) {
   // Das erste Bild des Updates – notfalls aus dem ersten Teil –, sonst das
   // Kopfbild des Projekts.
   const first = item.images[0] ?? item.parts?.[0]?.images[0];
-  const image = first ? photoOf(first).src : item.project.hero;
+  const photo = first
+    ? photoOf(first)
+    : { src: item.project.hero, alt: item.project.heroAlt };
 
   return (
     <Section band="dark" className="!py-14 md:!py-16">
@@ -42,12 +44,12 @@ export default function LatestUpdate({ number }: { number?: string }) {
             {/* Das Bild füllt die Höhe, die der Text vorgibt – bleibt also
                 immer ein kleines, aufrechtes Fenster, egal wie das Foto
                 aufgenommen wurde. */}
-            {image ? (
+            {photo.src ? (
               <div className="relative w-28 shrink-0 overflow-hidden sm:w-44">
                 <div className="card-zoom absolute inset-0">
                   <Figure
-                    src={image}
-                    alt={`${item.title} – ${item.project.title}`}
+                    src={photo.src}
+                    alt={photo.alt ?? item.project.title}
                     ratio="fill"
                     reveal={false}
                     sizes="11rem"

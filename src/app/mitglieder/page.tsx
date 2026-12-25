@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   title: "Mitgliederbereich",
   description:
     "Anmeldung für Mitglieder des ViGORE Clubs, und wie man eines wird.",
+  // Eine Anmeldung sucht niemand bei Google. Wer Mitglied werden will, soll
+  // dort /kontakt/mitglied-werden finden, nicht diese Seite.
+  robots: { index: false },
 };
 
 /**

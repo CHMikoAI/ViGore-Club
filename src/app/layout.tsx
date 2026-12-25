@@ -33,6 +33,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "./" },
+  // Google darf unsere Fotos im Suchresultat gross zeigen.
+  robots: { "max-image-preview": "large" },
 };
 
 export const viewport: Viewport = {

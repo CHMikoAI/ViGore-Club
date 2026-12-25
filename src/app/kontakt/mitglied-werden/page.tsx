@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import ApplicationForm from "@/components/ApplicationForm";
 
 export const metadata: Metadata = {
-  title: "Mitglied werden",
+  title: "Mitglied werden im Männerclub",
   description:
-    "Bewirb dich beim ViGORE Club in Graubünden. Ein paar Sätze genügen, " +
-    "wir melden uns persönlich.",
+    "Du suchst einen Männerclub in Graubünden? Bewirb dich beim ViGORE Club in " +
+    "Chur. Ein paar Sätze genügen, wir melden uns persönlich.",
 };
 
 /**

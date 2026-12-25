@@ -15,10 +15,10 @@ import { facts, founders, rhythm, trip, values } from "@/content/club";
 import { galleryPhotos } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Der Club",
+  title: "Wer wir sind: Männerclub aus Chur",
   description:
-    "Wer hinter dem ViGORE Club steckt, was bei uns im Kalender steht und " +
-    "warum wir lieber Trüffel pflanzen als im Stuhlkreis sitzen.",
+    "Wer hinter dem Männerclub aus Chur steckt, was bei uns im Kalender steht " +
+    "und warum wir lieber Trüffel pflanzen als im Stuhlkreis sitzen.",
 };
 
 /**

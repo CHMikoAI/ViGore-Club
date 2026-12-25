@@ -12,10 +12,10 @@ import {
 import { criteria, projects } from "@/content/projects";
 
 export const metadata: Metadata = {
-  title: "Projekte",
+  title: "Projekte: Trüffelplantage und Most",
   description:
     "Eine Trüffelplantage in Graubünden, selbst gepresster Most und viele " +
-    "Ideen für 2027: woran der ViGORE Club gerade ist.",
+    "Ideen für 2027: woran unser Männerclub gerade ist.",
 };
 
 /**

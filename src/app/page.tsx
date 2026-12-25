@@ -13,6 +13,7 @@ import {
 } from "@/components/ui";
 import { approach, quote, values } from "@/content/club";
 import { projects } from "@/content/projects";
+import { clubData } from "@/lib/structuredData";
 
 /**
  * Die zentrierte Fassung. Header, Hero, jeder Abschnitt und jede Karte sitzen
@@ -38,7 +39,7 @@ import { projects } from "@/content/projects";
 export default function HomePage() {
   return (
     <>
-      <StructuredData />
+      <StructuredData data={clubData()} />
 
       {/* ── Hero · Ansprache ──────────────────────────────────────────────── */}
       <section className="band-espresso flex min-h-[max(650px,90svh)] items-center">

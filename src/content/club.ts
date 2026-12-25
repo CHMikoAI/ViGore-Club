@@ -87,14 +87,17 @@ export const trip: {
   images: [
     {
       src: "/images/ausfluege/2026-turin-01.jpg",
+      alt: "Trüffelsucher im Piemont belohnt im Wald seinen Hund",
       caption: "Der eine findet die Trüffel, der andere hat die Guetzli.",
     },
     {
       src: "/images/ausfluege/2026-turin-02.jpg",
+      alt: "Ein schwarzer Trüffel auf einer offenen Hand, dahinter Waldboden",
       caption: "So ungefähr stellen wir uns das bei uns auch vor.",
     },
     {
       src: "/images/ausfluege/2026-turin-03.jpg",
+      alt: "Ein Teller Pasta mit frisch gehobeltem Trüffel",
       caption: "Forschung am Endprodukt.",
     },
   ],
@@ -176,6 +179,6 @@ export const founders = {
   image: "/images/allgemein/gruender.jpg",
   vision: [
     "Wir drei hatten immer genug Leute um uns herum. Aber kaum jemanden, mit dem man auch dann redet, wenn es gerade nicht läuft. Schuld ist daran keiner, es ergibt sich einfach nicht.",
-    "Irgendwann hatten wir keine Lust mehr zu warten und haben einen Club gegründet. Seither sehen wir uns jede Woche auf dem Padelplatz, diskutieren über Haselnusssträucher und fragen nach, wenn einer auffällig ruhig ist.",
+    "Irgendwann hatten wir keine Lust mehr zu warten und haben in Chur einen Männerclub gegründet. Seither sehen wir uns jede Woche auf dem Padelplatz, diskutieren über Haselnusssträucher und fragen nach, wenn einer auffällig ruhig ist.",
   ],
 };
