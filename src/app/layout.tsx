@@ -7,6 +7,17 @@ import { site } from "@/content/site";
 import { fontClassNames } from "@/lib/fonts";
 import "./globals.css";
 
+/**
+ * Titel, Suchmaschine und die Vorschau beim Teilen.
+ *
+ * Hier steht nur, was für alle Seiten gilt. Titel und Beschreibung der
+ * Vorschau fehlen mit Absicht: Next.js übernimmt sie von der jeweiligen Seite.
+ * Das "./" bei url und canonical löst sich zur Adresse der Seite auf – mit
+ * einer festen Adresse gäben sich alle Unterseiten als Startseite aus.
+ *
+ * Das Vorschaubild ist opengraph-image.jpg in diesem Ordner, sein Alternativ-
+ * text opengraph-image.alt.txt. Beides bindet Next.js von selbst ein.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -18,11 +29,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_CH",
     siteName: site.name,
-    title: `${site.name} – ${site.tagline}`,
-    description: site.description,
-    url: site.url,
+    url: "./",
   },
-  alternates: { canonical: "/" },
+  twitter: { card: "summary_large_image" },
+  alternates: { canonical: "./" },
 };
 
 export const viewport: Viewport = {

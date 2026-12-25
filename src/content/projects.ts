@@ -87,7 +87,10 @@ export type Project = {
   status: ProjectStatus;
   /** Der Satz auf der Karte in der Übersicht. */
   summary: string;
-  hero: string;
+  /** Kopfbild. Fehlt es bei einem angeteaserten Projekt, zeigt die Karte `teaser`. */
+  hero?: string;
+  /** Steht gross auf der Karte, solange es kein Kopfbild gibt – etwa ein Jahr. */
+  teaser?: string;
   /** Ein Satz unter dem Titel der Detailseite. */
   intro: string;
   /** Worum es geht – zwei Absätze, keine Ereignisse. */
@@ -142,6 +145,28 @@ export const projects: Project[] = [
       { label: "Horizont", value: "Mehrere Jahre" },
     ],
     updates: [
+      {
+        date: "2026-10-10",
+        title: "Bereit für den Winter",
+        body: [
+          "Die Sträucher verlieren ihre letzten Blätter, und wir sind noch einmal oben, bevor der Schnee kommt: Gras und Unkraut weg, Vlies richten, Kokosscheibe um den Stamm.",
+          "Der erste Sommer ist geschafft, jetzt kommt der erste Winter. Verglichen wird wieder im Frühling.",
+        ],
+        images: [
+          {
+            src: "/images/projekte/trueffelplantage/2026-10-10-01.jpg",
+            caption: "Oktober auf der Plantage.",
+          },
+          {
+            src: "/images/projekte/trueffelplantage/2026-10-10-02.jpg",
+            caption: "Jäten, richten, weiter zum nächsten Strauch.",
+          },
+          {
+            src: "/images/projekte/trueffelplantage/2026-10-10-03.jpg",
+            caption: "Eingewintert, mit Kokosscheibe und den letzten Blättern.",
+          },
+        ],
+      },
       {
         date: "2026-08-08",
         title: "Noch einmal Wasser",
@@ -230,7 +255,7 @@ export const projects: Project[] = [
     // Der Jahrgang im Titel: Der Most ist ein Produkt, und wenn es nächstes
     // Jahr wieder einen gibt, heisst er „Most 2027" – so bleibt die Reihe lesbar.
     title: "Most 2026",
-    tagline: "Von Hand gepresst, jetzt erhältlich",
+    tagline: "Von Hand gepresst, nur noch wenige da",
     status: "erhaeltlich",
     summary:
       "Ein Tag in der Mosterei: vormittags Äpfel gelesen, nachmittags nach " +
@@ -251,8 +276,8 @@ export const projects: Project[] = [
     // Stelle. Das Formular und die E-Mail rechnen nichts nach.
     order: {
       lede:
-        "Sag uns, wie viele du willst. Wir melden uns mit allem Weiteren – " +
-        "keine Vorauszahlung, kein Shop.",
+        "Es hat nur noch wenige. Sag uns, wie viele du willst – wir melden " +
+        "uns mit allem Weiteren. Keine Vorauszahlung, kein Shop.",
       facts: [
         { label: "Gebinde", value: "5-Liter-Container" },
         { label: "Preis", value: "20 Franken" },
@@ -260,6 +285,15 @@ export const projects: Project[] = [
       ],
     },
     updates: [
+      {
+        date: "2026-12-25",
+        title: "Nur noch wenige übrig",
+        body: [
+          "Danke an alle Mostliebhaber für eure Unterstützung! Mit jedem Container füllt ihr die Clubkasse und helft beim nächsten Projekt mit.",
+          "Jetzt sind nur noch wenige 5-Liter-Container da. Wenn du unseren Most liebst, schlag zu, bevor alles weg ist. Bestellen kannst du ihn oben auf dieser Seite.",
+        ],
+        images: [],
+      },
       {
         // ENTWURF – bitte in eure Worte bringen. Das Bild ist das Original.
         date: "2026-09-08",
@@ -336,21 +370,19 @@ export const projects: Project[] = [
   },
   {
     // Nur angeteasert: Status "coming-soon" heisst Karte ohne eigene Seite.
-    // Sobald es losgeht, Status ändern und Text unten ausformulieren.
-    slug: "erdnuss-challenge",
-    title: "Erdnuss-Challenge",
-    tagline: "Gleiche Pflanze. Sechs Monate. Ein Sieger.",
+    // Sobald das Projekt feststeht: slug, Titel und Texte ausformulieren,
+    // hero ergänzen, teaser löschen und den Status ändern.
+    slug: "projekt-2027",
+    title: "Das nächste Projekt",
+    tagline: "Kommt 2027",
     status: "coming-soon",
     summary:
-      "Jeder zieht dieselbe Pflanze auf. Nach einem halben Jahr wird " +
-      "verglichen. Mehr verraten wir noch nicht.",
-    hero: "/images/projekte/erdnuss-challenge/hero.jpg",
-    intro: "Gleicher Start für alle. Den Rest macht jeder selbst.",
-    about: [
-      "Jeder im Club bekommt dieselbe Ausgangslage: eine Erdnusspflanze. Was daraus wird, hängt allein daran, wer sich wie kümmert. Nach sechs Monaten wird verglichen.",
-      "Wir begleiten das öffentlich – mit allem, was dazugehört: den stolzen Zwischenständen und den Pflanzen, die es nicht geschafft haben.",
-    ],
-    facts: [{ label: "Dauer", value: "Sechs Monate" }],
+      "Ideen haben wir bereits viele. Welche davon es wird, verraten wir, " +
+      "sobald es so weit ist.",
+    teaser: "2027",
+    intro: "",
+    about: [],
+    facts: [],
     updates: [],
   },
 ];

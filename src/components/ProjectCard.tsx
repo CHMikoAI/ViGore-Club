@@ -19,6 +19,9 @@ import {
  * darauf steht das Ornament „Coming soon", der Rahmen ist gestrichelt wie bei
  * den Bildplatzhaltern. Die Karte ist kein Link und hebt sich beim Überfahren
  * nicht.
+ *
+ * Steht noch nicht fest, was es wird, gibt es auch kein Bild. Dann trägt eine
+ * dunkle Fläche im selben Format das Wort aus `teaser`, etwa das Jahr.
  */
 export default function ProjectCard({
   project,
@@ -37,30 +40,43 @@ export default function ProjectCard({
 
   const inner = (
     <>
-        <div className="relative overflow-hidden">
-          <div className={linked ? "card-zoom" : "grayscale"}>
-            <Figure
-              src={project.hero}
-              alt={project.title}
-              ratio="4/5"
-              reveal={false}
-              priority={priority}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            />
-          </div>
-
-          {/* Der Schleier über dem Bild nimmt ihm die Farbe und die Gegenwart;
-              das Ornament darauf sagt, warum. */}
-          {!linked ? (
-            <div className="absolute inset-0 flex items-center justify-center bg-cream/60">
-              <div className="ornament">
-                <span aria-hidden className="ornament-rule ornament-rule--left" />
-                <span className="eyebrow text-espresso">Coming soon</span>
-                <span aria-hidden className="ornament-rule ornament-rule--right" />
-              </div>
+        {project.hero ? (
+          <div className="relative overflow-hidden">
+            <div className={linked ? "card-zoom" : "grayscale"}>
+              <Figure
+                src={project.hero}
+                alt={project.title}
+                ratio="4/5"
+                reveal={false}
+                priority={priority}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
             </div>
-          ) : null}
-        </div>
+
+            {/* Der Schleier über dem Bild nimmt ihm die Farbe und die Gegenwart;
+                das Ornament darauf sagt, warum. */}
+            {!linked ? (
+              <div className="absolute inset-0 flex items-center justify-center bg-cream/60">
+                <div className="ornament">
+                  <span aria-hidden className="ornament-rule ornament-rule--left" />
+                  <span className="eyebrow text-espresso">Coming soon</span>
+                  <span aria-hidden className="ornament-rule ornament-rule--right" />
+                </div>
+              </div>
+            ) : null}
+          </div>
+        ) : (
+          <div
+            aria-hidden
+            className="band-dark flex aspect-[4/5] flex-col items-center justify-center gap-6"
+          >
+            <span className="ornament-rule ornament-rule--center" />
+            <span className="font-display text-[clamp(4.5rem,9vw,6.5rem)] leading-none text-accent">
+              {project.teaser}
+            </span>
+            <span className="ornament-rule ornament-rule--center" />
+          </div>
+        )}
 
         <div className="flex flex-1 flex-col items-center px-5 pb-6 pt-5 text-center">
           <StatusChip status={project.status} />

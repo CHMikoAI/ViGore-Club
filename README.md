@@ -67,6 +67,9 @@ Ebenfalls `src/content/projects.ts`. Jedes Projekt bekommt automatisch eine
 eigene Seite unter `/projekte/<slug>`.
 
 Status-Möglichkeiten: `"laufend"`, `"erhaeltlich"`, `"bald"`, `"coming-soon"`.
+Mit `"coming-soon"` erscheint nur eine Karte, keine Seite. Gibt es noch kein
+Bild, steht darauf gross das Wort aus `teaser` – so kündigt die Karte «2027»
+das nächste Projekt an.
 
 ### 4. Etwas an der Gestaltung ändern
 
@@ -98,7 +101,7 @@ src/
 ├─ content/                ← die Inhalte, ohne Code
 │  ├─ site.ts              E-Mail, Adresse, Navigation, Social Media
 │  ├─ projects.ts          Projekte samt ihren Updates
-│  ├─ club.ts              Werte, Rhythmus, Zitat
+│  ├─ club.ts              Werte, Rhythmus, letzter Ausflug, Zitat
 │  └─ mitglieder.ts        Ablauf der Bewerbung
 │
 ├─ components/             Bausteine (Header, Footer, Karten, Formulare)
@@ -133,9 +136,21 @@ kommt alles – Creme, Espresso, das Messing des Akzents, die dunklen Bänder.
 ## Social Media verlinken
 
 In `src/content/site.ts` steht bei Instagram und LinkedIn aktuell `href: null`.
-Solange das so ist, werden die Icons abgedunkelt angezeigt, aber nicht verlinkt.
-Sobald die Kanäle stehen, einfach die URL eintragen – der Rest passiert von
-selbst.
+Solange das so ist, sind die Icons im Footer ausgeblendet. Sobald ein Kanal
+steht, einfach die URL eintragen – das Icon erscheint von selbst.
+
+---
+
+## Vorschaubild beim Teilen
+
+Wer einen Link in WhatsApp, iMessage oder LinkedIn teilt, sieht
+`src/app/opengraph-image.jpg`. Zum Austauschen die Datei ersetzen: JPG, genau
+1200 × 630 Pixel, unter 300 KB (WhatsApp lässt grosse Bilder weg). Der
+Alternativtext steht daneben in `opengraph-image.alt.txt`.
+
+Titel und Beschreibung der Vorschau kommen von der jeweiligen Seite. WhatsApp
+und Co. merken sich eine Vorschau eine Weile – nach einer Änderung zeigt ein
+früher geteilter Link deshalb noch das alte Bild.
 
 ---
 
@@ -181,7 +196,7 @@ jemand anderes tut.
 
 ## Noch zu erledigen
 
-- [ ] Echte Fotos einsetzen (siehe `public/images/README.md`)
+- [x] Echte Fotos eingesetzt (siehe `public/images/README.md`)
 - [ ] Alle Texte gegenlesen – die Entwürfe in `src/content/` stammen von mir
       und sollten in eure eigene Sprache
 - [ ] `src/app/datenschutz/page.tsx`: Hosting steht jetzt auf Vercel und der

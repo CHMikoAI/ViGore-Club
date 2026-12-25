@@ -18,9 +18,9 @@ export const site = {
 } as const;
 
 /**
- * Social Media. `href: null` heisst: Icon wird angezeigt, ist aber noch nicht
- * verlinkt. Sobald die Kanäle stehen, hier einfach die URL eintragen – der
- * Rest passiert von selbst.
+ * Social Media. `href: null` heisst: Das Icon ist ausgeblendet. Sobald ein
+ * Kanal steht, hier einfach die URL eintragen – dann erscheint es im Footer
+ * von selbst.
  */
 export const socials: { name: "instagram" | "linkedin"; label: string; href: string | null }[] = [
   { name: "instagram", label: "Instagram", href: null },

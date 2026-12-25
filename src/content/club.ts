@@ -3,6 +3,8 @@
  * Wird auf der Startseite (Auszug) und auf /club (vollständig) verwendet.
  */
 
+import type { Photo } from "./projects";
+
 export type Value = {
   title: string;
   body: string;
@@ -60,6 +62,44 @@ export const rhythm: { when: string; what: string; body: string }[] = [
     body: "Mindestens einmal jährlich mehrere Tage weg. Genug Zeit, dass die Gespräche über den Small Talk hinauskommen.",
   },
 ];
+
+/**
+ * Der letzte Clubausflug. Steht auf /club unter dem Rhythmus, als Beleg, dass
+ * der Eintrag „Einmal im Jahr" ernst gemeint ist. Immer nur der jüngste – beim
+ * nächsten Ausflug hier Text und Bilder ersetzen.
+ *
+ * Bilder: public/images/ausfluege/, benannt nach Jahr und Ort. Am besten drei,
+ * hochkant.
+ */
+export const trip: {
+  label: string;
+  title: string;
+  body: string[];
+  images: Photo[];
+  link: { href: string; label: string };
+} = {
+  label: "Clubausflug 2026",
+  title: "Vier Tage Turin, ein Tag Trüffel",
+  body: [
+    "Das Herzstück war ein Tag im Piemont, wo man von Trüffeln wirklich etwas versteht. Wir waren mit einem Trüffelsucher und seinem Hund im Wald und haben ihn alles gefragt, was wir für unsere eigene Plantage wissen wollten. Seither wissen wir ziemlich genau, worauf wir da warten.",
+    "Danach ging es zur Weindegustation. Die übrigen Tage gehörten Turin, samt Besuch im Stadion.",
+  ],
+  images: [
+    {
+      src: "/images/ausfluege/2026-turin-01.jpg",
+      caption: "Der eigentliche Experte hat vier Pfoten.",
+    },
+    {
+      src: "/images/ausfluege/2026-turin-02.jpg",
+      caption: "Gefunden. So soll es bei uns auch einmal aussehen.",
+    },
+    {
+      src: "/images/ausfluege/2026-turin-03.jpg",
+      caption: "Und dafür der ganze Aufwand.",
+    },
+  ],
+  link: { href: "/projekte/trueffelplantage", label: "Zu unserer Plantage" },
+};
 
 /**
  * Für wen der Club ist – und für wen eher nicht.
@@ -131,7 +171,8 @@ export const facts: { label: string; value: string }[] = [
  * Die Gründer. Bild und Text stehen auf /club.
  */
 export const founders = {
-  names: ["Gianluca", "Leonardo", "Mirko"],
+  /* In der Reihenfolge auf dem Bild, von links nach rechts. */
+  names: ["Mirko", "Leonardo", "Gianluca"],
   image: "/images/allgemein/gruender.jpg",
   vision: [
     "Wir drei kannten dasselbe Gefühl: viele Leute um sich herum – und trotzdem niemanden, mit dem man über das redet, was einen wirklich beschäftigt. Nicht aus bösem Willen. Es ergibt sich einfach nicht.",

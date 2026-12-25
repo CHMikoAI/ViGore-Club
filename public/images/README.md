@@ -15,10 +15,15 @@ Kein Code, keine Einstellung, kein Neustart.
 images/
 │
 ├─ allgemein/              Alles, was nicht zu einem bestimmten Projekt gehört
-│  ├─ gruender.jpg         Gianluca, Leonardo und Mirko (3:2)
+│  ├─ gruender.jpg         Mirko, Leonardo und Gianluca, von links (3:2)
 │  ├─ logo.png             Das Logo im Header – freigestellt, NICHT die Quelle
 │  ├─ ViGORE_Logos.png     Quelldatei des Logos (weisser Hintergrund)
 │  └─ ViGORE_Favicon.png   Quelldatei des Favicons
+│
+├─ ausfluege/              Der letzte Clubausflug, auf der Seite „Der Club"
+│  ├─ 2026-turin-01.jpg    Jahr und Ort, drei Bilder hochkant (4:5)
+│  ├─ 2026-turin-02.jpg
+│  └─ 2026-turin-03.jpg
 │
 └─ projekte/               Ein Ordner pro Projekt, benannt wie in der Adresse
    │
@@ -32,17 +37,17 @@ images/
    │  ├─ 2026-05-14-02.jpg
    │  ├─ 2026-07-11-01.jpg Giessen im Hitzesommer, zwei Bilder
    │  ├─ 2026-07-11-02.jpg
-   │  └─ 2026-08-08-01.jpg Noch einmal giessen
+   │  ├─ 2026-08-08-01.jpg Noch einmal giessen
+   │  ├─ 2026-10-10-01.jpg Einwinterung, drei Bilder
+   │  ├─ 2026-10-10-02.jpg
+   │  └─ 2026-10-10-03.jpg
    │
-   ├─ most/
-   │  ├─ hero.jpg
-   │  ├─ 2026-09-05-01.jpg Der Mosterei-Tag, neun Bilder in der Reihenfolge
-   │  ├─ …                 des Tages
-   │  ├─ 2026-09-05-09.jpg
-   │  └─ 2026-09-08-01.jpg Abgefüllt – die Kisten auf dem Steinbock
-   │
-   └─ erdnuss-challenge/
-      └─ hero.jpg          Liegt schon da – solange „Coming soon", nur die Karte
+   └─ most/
+      ├─ hero.jpg
+      ├─ 2026-09-05-01.jpg Der Mosterei-Tag, neun Bilder in der Reihenfolge
+      ├─ …                 des Tages
+      ├─ 2026-09-05-09.jpg
+      └─ 2026-09-08-01.jpg Abgefüllt – die Kisten auf dem Steinbock
 ```
 
 Die Ordner sind schon angelegt, du kannst die Dateien direkt hineinlegen.

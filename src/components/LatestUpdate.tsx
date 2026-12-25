@@ -42,17 +42,19 @@ export default function LatestUpdate({ number }: { number?: string }) {
             {/* Das Bild füllt die Höhe, die der Text vorgibt – bleibt also
                 immer ein kleines, aufrechtes Fenster, egal wie das Foto
                 aufgenommen wurde. */}
-            <div className="relative w-28 shrink-0 overflow-hidden sm:w-44">
-              <div className="card-zoom absolute inset-0">
-                <Figure
-                  src={image}
-                  alt={`${item.title} – ${item.project.title}`}
-                  ratio="fill"
-                  reveal={false}
-                  sizes="11rem"
-                />
+            {image ? (
+              <div className="relative w-28 shrink-0 overflow-hidden sm:w-44">
+                <div className="card-zoom absolute inset-0">
+                  <Figure
+                    src={image}
+                    alt={`${item.title} – ${item.project.title}`}
+                    ratio="fill"
+                    reveal={false}
+                    sizes="11rem"
+                  />
+                </div>
               </div>
-            </div>
+            ) : null}
 
             <div className="flex min-w-0 flex-1 flex-col justify-center px-5 py-5 sm:px-8 sm:py-6">
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] uppercase tracking-[0.16em]">

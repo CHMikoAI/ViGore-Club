@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Figure from "@/components/Figure";
+import Gallery from "@/components/Gallery";
 import Reveal from "@/components/Reveal";
 import FitSection from "@/components/FitSection";
 import ValueGrid from "@/components/ValueGrid";
 import {
+  ArrowLink,
   Container,
   OutlineButton,
   Section,
   SectionHeader,
 } from "@/components/ui";
-import { facts, founders, rhythm, values } from "@/content/club";
+import { facts, founders, rhythm, trip, values } from "@/content/club";
+import { galleryPhotos } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Der Club",
@@ -24,7 +27,7 @@ export const metadata: Metadata = {
  *   Kopf          Kurz, wer wir sind und warum es uns gibt – direkt darunter
  *                 die harten Zahlen: wie klein und wie jung das Ganze ist
  *   01 Gründer    Bild und Vision der drei
- *   02 Rhythmus   Was fest im Kalender steht
+ *   02 Rhythmus   Was fest im Kalender steht, darunter der letzte Ausflug
  *   03 Werte      Worauf wir uns verlassen
  *   04 Für wen    Passen wir zusammen?
  *   Schluss       Klingt nach dir?
@@ -114,6 +117,32 @@ export default function ClubPage() {
               </Reveal>
             ))}
           </div>
+
+          {/* Der letzte Ausflug – schliesst an den Eintrag „Clubausflug" an,
+              der in der Liste darüber zuunterst steht. */}
+          <article className="mx-auto mt-6 max-w-4xl border-t border-line pt-14">
+            <Reveal>
+              <div className="text-center">
+                <p className="eyebrow">{trip.label}</p>
+                <h3 className="display-3 mt-3">{trip.title}</h3>
+              </div>
+              <div className="prose-club mx-auto mt-6 max-w-2xl text-center text-[1.0625rem] leading-relaxed text-muted">
+                {trip.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </Reveal>
+
+            <div className="mt-10">
+              <Gallery photos={galleryPhotos(trip.images, trip.title)} />
+            </div>
+
+            <Reveal>
+              <div className="mt-8 flex justify-center">
+                <ArrowLink href={trip.link.href}>{trip.link.label}</ArrowLink>
+              </div>
+            </Reveal>
+          </article>
         </Container>
       </Section>
 

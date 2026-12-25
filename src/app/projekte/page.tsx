@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "Projekte",
   description:
     "Woran der ViGORE Club gerade arbeitet: eine Trüffelplantage in " +
-    "Graubünden, selbst gepresster Most und bald die Erdnuss-Challenge. " +
+    "Graubünden, selbst gepresster Most und viele Ideen für 2027. " +
     "Plus: was ein Projekt bei uns erfüllen muss.",
 };
 

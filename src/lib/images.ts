@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { GalleryPhoto } from "@/components/Gallery";
+import { photoOf, type Photo } from "@/content/projects";
 
 /**
  * Gibt es die Bilddatei unter public/? Läuft auf dem Server zur Renderzeit.
@@ -16,4 +18,20 @@ export function imageExists(src: string): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * Macht aus den Bildern eines Updates oder Ausflugs das, was die Galerie braucht – samt
+ * der Frage, ob die Datei schon da ist. Die kann nur der Server beantworten.
+ */
+export function galleryPhotos(images: Photo[], context: string): GalleryPhoto[] {
+  return images.map((image, i) => {
+    const { src, caption } = photoOf(image);
+    return {
+      src,
+      caption,
+      alt: caption ?? `${context} – Bild ${i + 1}`,
+      exists: imageExists(src),
+    };
+  });
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Figure from "@/components/Figure";
-import Gallery, { type GalleryPhoto } from "@/components/Gallery";
+import Gallery from "@/components/Gallery";
 import InquiryForm from "@/components/InquiryForm";
 import ProjectsCta from "@/components/ProjectsCta";
 import Reveal from "@/components/Reveal";
@@ -11,28 +11,10 @@ import {
   formatDate,
   getProject,
   hasPage,
-  photoOf,
   projects,
   sortedUpdates,
-  type Photo,
 } from "@/content/projects";
-import { imageExists } from "@/lib/images";
-
-/**
- * Macht aus den Bildern eines Updates das, was die Galerie braucht – samt
- * der Frage, ob die Datei schon da ist. Die kann nur der Server beantworten.
- */
-function galleryPhotos(images: Photo[], context: string): GalleryPhoto[] {
-  return images.map((image, i) => {
-    const { src, caption } = photoOf(image);
-    return {
-      src,
-      caption,
-      alt: caption ?? `${context} – Bild ${i + 1}`,
-      exists: imageExists(src),
-    };
-  });
-}
+import { galleryPhotos } from "@/lib/images";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -106,15 +88,17 @@ export default async function ProjectPage({ params }: Params) {
         </Container>
       </header>
 
-      <Container>
-        <Figure
-          src={project.hero}
-          alt={project.title}
-          ratio="21/9"
-          priority
-          sizes="(max-width: 1400px) 100vw, 1400px"
-        />
-      </Container>
+      {project.hero ? (
+        <Container>
+          <Figure
+            src={project.hero}
+            alt={project.title}
+            ratio="21/9"
+            priority
+            sizes="(max-width: 1400px) 100vw, 1400px"
+          />
+        </Container>
+      ) : null}
 
       {/* ── Worum es geht ────────────────────────────────────────────────
           Die Absätze, darunter die Fakten als Reihe – das Wesentliche auf

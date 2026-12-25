@@ -7,6 +7,10 @@ import { legalLinks, site, socials } from "@/content/site";
  * Der Footer der bisherigen Website: Kontakt und Rechtliches links, Social
  * und Copyright rechts – darunter der grosse ViGORE-Schriftzug.
  *
+ * Social-Icons erscheinen nur für Kanäle mit Adresse (src/content/site.ts).
+ * Der rechte Block sitzt unten, damit das Copyright auch ohne Icons auf einer
+ * Linie mit dem letzten Link links steht.
+ *
  * Bewusst NICHT mittig, obwohl der Rest der Seite auf der Achse sitzt: die
  * zwei Blöcke links und rechts geben dem Fuss eine Breite, die ein mittiger
  * Stapel nicht hat, und der Schriftzug darunter spannt ohnehin über alles.
@@ -18,6 +22,8 @@ const ICONS = {
 } as const;
 
 export default function SiteFooter() {
+  const channels = socials.filter((social) => social.href);
+
   return (
     <footer className="relative overflow-hidden border-t border-line bg-cream">
       <div className="mx-auto max-w-[1400px] px-5 pt-10 md:px-8">
@@ -46,41 +52,27 @@ export default function SiteFooter() {
             </div>
           </div>
 
-          <div className="ml-auto flex flex-col items-end gap-6">
-            <div className="flex items-center gap-3">
-              {socials.map((social) => {
-                const Icon = ICONS[social.name];
+          <div className="ml-auto flex flex-col items-end gap-6 self-end">
+            {channels.length > 0 ? (
+              <div className="flex items-center gap-3">
+                {channels.map((social) => {
+                  const Icon = ICONS[social.name];
 
-                // Solange kein Kanal hinterlegt ist, steht das Icon da, ist
-                // aber kein Link – ein Link ins Leere ist schlimmer als keiner.
-                if (!social.href) {
                   return (
-                    <span
+                    <a
                       key={social.name}
-                      role="img"
-                      aria-label={`${social.label} – folgt`}
-                      title={`${social.label} – folgt`}
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-espresso/35 text-cream"
+                      href={social.href ?? undefined}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      aria-label={social.label}
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-espresso text-cream transition-colors duration-200 hover:bg-brass"
                     >
                       <Icon className="h-[1.15rem] w-[1.15rem]" aria-hidden />
-                    </span>
+                    </a>
                   );
-                }
-
-                return (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    aria-label={social.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-espresso text-cream transition-colors duration-200 hover:bg-brass"
-                  >
-                    <Icon className="h-[1.15rem] w-[1.15rem]" aria-hidden />
-                  </a>
-                );
-              })}
-            </div>
+                })}
+              </div>
+            ) : null}
 
             <p className="w-full text-right text-xs text-muted">
               © {new Date().getFullYear()} {site.name}. Alle Rechte vorbehalten.
