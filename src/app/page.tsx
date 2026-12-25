@@ -81,13 +81,6 @@ export default function HomePage() {
             lede="Deshalb reden wir nicht über Zusammenhalt. Wir setzen eine Trüffelplantage, pressen Most, nehmen uns das Nächste vor. Was dabei zwischen uns entsteht, lässt sich schlecht planen und noch schlechter erklären – es hält trotzdem."
           />
 
-          <Reveal delay={220}>
-            <p className="mx-auto mt-5 max-w-2xl text-center text-[1.0625rem] leading-relaxed">
-              Wir sind bewusst wenige. Wer dabei ist, bringt sich ein –
-              Zuschauer hat jeder von uns genug im Leben.
-            </p>
-          </Reveal>
-
           <div className="mx-auto mt-16 grid max-w-5xl gap-12 sm:grid-cols-3 sm:gap-10">
             {approach.map((step, i) => (
               <Reveal key={step.title} delay={i * 90} className="text-center">

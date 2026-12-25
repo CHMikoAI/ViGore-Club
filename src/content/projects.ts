@@ -414,7 +414,7 @@ export function latestUpdate(): UpdateWithProject | null {
 export const criteria: { title: string; body: string }[] = [
   {
     title: "Sinnvoll",
-    body: "Am Ende soll etwas dastehen, das jemand braucht oder das bleibt. Beschäftigung um der Beschäftigung willen haben wir genug.",
+    body: "Am Ende soll etwas dastehen, das jemand braucht oder das bleibt.",
   },
   {
     title: "Nachhaltig",

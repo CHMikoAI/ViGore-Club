@@ -26,7 +26,7 @@ export const metadata: Metadata = {
  *   01 Gründer    Bild und Vision der drei
  *   02 Rhythmus   Was fest im Kalender steht
  *   03 Werte      Worauf wir uns verlassen
- *   04 Für wen    Ob das etwas für dich ist
+ *   04 Für wen    Passen wir zusammen?
  *   Schluss       Klingt nach dir?
  *
  * Bänder: Creme, Papier, Tiefdunkel, Creme, Papier, Espresso.

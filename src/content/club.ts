@@ -64,31 +64,28 @@ export const rhythm: { when: string; what: string; body: string }[] = [
 /**
  * Für wen der Club ist – und für wen eher nicht.
  *
- * Der Gedanke stammt von der bisherigen Website, der Ton nicht: dort stand
- * eine feierliche Eignungsprüfung. Hier darf durchscheinen, dass das Ganze
- * auch Spass machen soll. Die inhaltlich wichtigen Punkte sind trotzdem alle
- * drin – vor allem die Grenze zur Therapie, die klar und ohne Zwinkern
- * dasteht.
+ * Die Fassung stammt von Gianluca. Überschrift und Vorspann dazu stehen in
+ * src/components/FitSection.tsx.
  */
 export const fit = {
   yes: {
     title: "Du passt zu uns, wenn …",
     items: [
-      "du gern anpackst – auch wenn es regnet und niemand zuschaut.",
-      "du zuverlässig bist. Zusagen sind bei uns keine Absichtserklärungen.",
-      "du auch mal sagen kannst, dass es gerade nicht läuft.",
-      "du dich für Trüffel, Most und das, was als Nächstes kommt, begeistern kannst.",
-      "du eine ehrliche Rückfrage aushältst, ohne sie krummzunehmen.",
+      "du gerne mitanpackst und Verantwortung übernimmst, auch wenn niemand zuschaut.",
+      "du zu deinem Wort stehst und Verlässlichkeit für dich selbstverständlich ist.",
+      "du offen kommunizierst, auch wenn einmal nicht alles nach Plan läuft.",
+      "du Freude an Trüffeln, Most und allem hast, was als Nächstes kommt, und dich dafür begeistern kannst.",
+      "du ehrliches Feedback schätzt und bereit bist, dich weiterzuentwickeln.",
     ],
   },
   no: {
     title: "… eher nicht, wenn …",
     items: [
-      "du gerade eine Therapie brauchst. Dafür gibt es Fachleute, und die können das besser als wir.",
-      "du auf ein Programm wartest, das dich in zwölf Wochen umbaut.",
-      "du lieber zuschaust. Zuschauer hat jeder von uns genug im Leben.",
-      "du hier Visitenkarten verteilen möchtest.",
-      "dir Erde unter den Fingernägeln grundsätzlich zuwider ist.",
+      "du schnelle Lösungen erwartest, ohne selbst aktiv zu werden.",
+      "du nach einem starren Programm suchst, das dir jeden Schritt vorgibt.",
+      "du lieber beobachtest, statt selbst etwas zu bewegen.",
+      "du vor allem Kontakte knüpfen möchtest, ohne echtes Interesse am Club und der Gemeinschaft.",
+      "du konstruktive Rückmeldungen grundsätzlich als Kritik an deiner Person verstehst.",
     ],
   },
 };
@@ -139,6 +136,5 @@ export const founders = {
   vision: [
     "Wir drei kannten dasselbe Gefühl: viele Leute um sich herum – und trotzdem niemanden, mit dem man über das redet, was einen wirklich beschäftigt. Nicht aus bösem Willen. Es ergibt sich einfach nicht.",
     "Irgendwann haben wir aufgehört, darauf zu warten, dass es sich ergibt. Der ViGORE Club ist das, was daraus geworden ist: ein fester Kreis, in dem man sich kennt, weil man miteinander arbeitet – und in dem gefragt wird, wie es einem geht, auch wenn die Antwort länger dauert als ein Satz.",
-    "Wir wollen keinen grossen Club. Wir wollen einen, auf den Verlass ist.",
   ],
 };

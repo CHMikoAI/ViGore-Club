@@ -4,7 +4,7 @@ import { Container, Section, SectionHeader } from "./ui";
 import { fit } from "@/content/club";
 
 /**
- * „Ob das etwas für dich ist" – die Gegenüberstellung.
+ * „Passen wir zusammen?" – die Gegenüberstellung.
  *
  * Steht auf der Startseite und auf /club jeweils als zweitletzter Abschnitt,
  * deshalb hier einmal statt zweimal. Nur die Nummer der Abschnittsmarke
@@ -30,8 +30,8 @@ export default function FitSection({ number }: { number?: string }) {
         <SectionHeader
           number={number}
           label="Für wen"
-          heading="Ob das etwas für dich ist"
-          lede="Wir sind nicht für jeden – das ist keine Koketterie, sondern spart beiden Seiten Zeit. Hier die ehrliche Fassung."
+          heading="Passen wir zusammen?"
+          lede="Nicht jede Club-Mitgliedschaft ist die richtige. Und das ist gut so. Uns sind gemeinsame Werte, gegenseitiges Vertrauen und eine klare Haltung wichtig. Hier erfährst du, was uns ausmacht."
         />
 
         <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
