@@ -147,6 +147,14 @@ export default function DatenschutzPage() {
                 Mitgliedschaft zustande, löschen wir sie.
               </p>
               <p className="mt-4">
+                Damit uns keine Bots zuspammen, prüfen wir beim Absenden mit
+                Vercel BotID, ob ein Mensch das Formular ausfüllt. Dabei werden
+                technische Angaben zu deinem Browser und deine IP-Adresse an die
+                Vercel Inc., USA, übermittelt. Ausserdem merkt sich unser Server
+                deine IP-Adresse kurzzeitig im Arbeitsspeicher, um die Anzahl
+                Nachrichten pro Absender zu begrenzen.
+              </p>
+              <p className="mt-4">
                 Für den Versand dieser E-Mails setzen wir einen technischen
                 Dienstleister ein. Die Angaben werden ausschliesslich zur
                 Beantwortung deiner Anfrage verwendet und nicht für Werbung

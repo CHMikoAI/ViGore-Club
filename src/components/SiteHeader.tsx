@@ -251,7 +251,7 @@ export default function SiteHeader() {
           >
             <a
               href={`mailto:${site.email}`}
-              className="link-quiet inline-block text-brass"
+              className="link-quiet inline-block text-accent"
             >
               {site.email}
             </a>

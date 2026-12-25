@@ -32,7 +32,7 @@ export default function SiteFooter() {
             <div className="space-y-1">
               <a
                 href={`mailto:${site.email}`}
-                className="link-quiet block text-brass"
+                className="link-quiet block text-accent"
               >
                 {site.email}
               </a>

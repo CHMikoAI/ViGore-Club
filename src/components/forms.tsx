@@ -15,7 +15,7 @@ export type FormState = "idle" | "sending" | "sent" | "handoff" | "error";
 // ein fokussiertes Feld kleiner gesetzt ist. Darunter darf hier nichts.
 export const FIELD =
   "w-full border border-line bg-transparent px-4 py-3 text-base text-on-surface " +
-  "placeholder:text-muted/60 transition-colors duration-200 focus:border-accent focus:outline-none";
+  "placeholder:text-muted/90 transition-colors duration-200 focus:border-accent focus:outline-none";
 
 export const LABEL =
   "block text-[0.6875rem] uppercase tracking-[0.16em] text-muted";
@@ -157,7 +157,10 @@ export function HandoffNotice() {
 /** Die Meldung, wenn der Versand fehlgeschlagen ist. */
 export function ErrorNotice() {
   return (
-    <p className="text-center text-sm text-red-700" role="alert">
+    <p
+      className="text-center text-sm text-red-700 in-[.band-dark]:text-red-300"
+      role="alert"
+    >
       Das hat leider nicht geklappt. Schreib uns bitte direkt an{" "}
       <a href={`mailto:${site.email}`} className="link-quiet">
         {site.email}

@@ -2,6 +2,7 @@ import FitSection from "@/components/FitSection";
 import LatestUpdate from "@/components/LatestUpdate";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
+import StructuredData from "@/components/StructuredData";
 import ValueGrid from "@/components/ValueGrid";
 import {
   ArrowLink,
@@ -37,6 +38,8 @@ import { projects } from "@/content/projects";
 export default function HomePage() {
   return (
     <>
+      <StructuredData />
+
       {/* ── Hero · Ansprache ──────────────────────────────────────────────── */}
       <section className="band-espresso flex min-h-[max(650px,90svh)] items-center">
         <Container className="py-24 text-center">
@@ -84,7 +87,10 @@ export default function HomePage() {
           <div className="mx-auto mt-16 grid max-w-5xl gap-12 sm:grid-cols-3 sm:gap-10">
             {approach.map((step, i) => (
               <Reveal key={step.title} delay={i * 90} className="text-center">
-                <span className="font-display block text-[2.75rem] leading-none text-accent/35">
+                <span
+                  aria-hidden
+                  className="font-display block text-[2.75rem] leading-none text-accent/35"
+                >
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="display-4 mt-4">{step.title}</h3>

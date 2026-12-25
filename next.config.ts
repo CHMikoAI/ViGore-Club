@@ -1,3 +1,4 @@
+import { withBotId } from "botid/next/config";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -35,4 +36,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Routes the bot check for the forms through our own domain, see
+// src/instrumentation-client.ts.
+export default withBotId(nextConfig);

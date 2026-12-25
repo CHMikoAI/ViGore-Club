@@ -25,7 +25,8 @@
   --color-on-surface: #171310;
   --color-muted: #6b5f55;
   --color-line: #d9cec2;
-  --color-accent: #a9793f;
+  --color-accent: #8a5f2c; /* Messing als Schrift: dunkler, damit man es auf
+                              Creme und Papier gut lesen kann (min. 4,5 : 1) */
 
   /* ── Schrift ──────────────────────────────────────────────────────────────
      Cormorant Garamond für Überschriften, Inter für den Fliesstext – wie auf
@@ -70,7 +71,7 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-brass);
+  background-color: #8a5f2c;
   color: #fff;
 }
 

@@ -15,6 +15,13 @@ export const site = {
   url: "https://vigore-club.ch",
   email: "hallo@vigore-club.ch",
   location: "7000 Chur, Graubünden",
+  /* Derselbe Ort, aufgeteilt für Suchmaschinen (StructuredData.tsx). */
+  address: {
+    postalCode: "7000",
+    addressLocality: "Chur",
+    addressRegion: "GR",
+    addressCountry: "CH",
+  },
 } as const;
 
 /**

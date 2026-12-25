@@ -1,4 +1,6 @@
+import { checkBotId } from "botid/server";
 import { site } from "@/content/site";
+import { tooMany } from "@/lib/rateLimit";
 
 /**
  * Nimmt die Formulare der Seite entgegen: Kontakt, Most-Bestellung und die
@@ -16,6 +18,12 @@ import { site } from "@/content/site";
  *   CONTACT_FROM   = website@vigore-club.ch     (muss zur Domain gehören)
  *
  * Mehr ist nicht nötig – der Code unten nutzt sie automatisch.
+ *
+ * ── Spam-Schutz ────────────────────────────────────────────────────────────
+ * Vier Hürden, von billig zu teuer: zu grosse Anfragen abweisen, höchstens
+ * fünf Nachrichten in zehn Minuten pro Absender (src/lib/rateLimit.ts), die
+ * unsichtbare Prüfung mit Vercel BotID und der Honigtopf im Formular. Wer
+ * hängen bleibt, sieht die Fehlermeldung mit unserer Mailadresse.
  */
 
 type Topic = "club" | "most" | "bewerbung";
@@ -47,8 +55,29 @@ const MAX = {
   source: 200,
 };
 
+/** Mehr als genug für alle Felder zusammen, auch mit vielen Umlauten. */
+const MAX_BYTES = 32_000;
+
 function clean(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+/** Für einzeilige Felder: Zeilenumbrüche haben im Betreff nichts verloren. */
+function cleanLine(value: unknown, max: number): string {
+  return clean(value, max).replace(/\s+/g, " ");
+}
+
+/**
+ * Sitzt ein Bot vor dem Formular? Fällt die Prüfung selbst aus, lassen wir die
+ * Nachricht durch: lieber einmal Spam als eine verlorene Bestellung.
+ */
+async function isBot(): Promise<boolean> {
+  try {
+    return (await checkBotId()).isBot;
+  } catch (error) {
+    console.error("BotID-Prüfung nicht möglich:", error);
+    return false;
+  }
 }
 
 function looksLikeEmail(value: string): boolean {
@@ -68,9 +97,24 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const body = await request.text();
+  if (Buffer.byteLength(body) > MAX_BYTES) {
+    return Response.json({ ok: false, reason: "too-large" }, { status: 413 });
+  }
+
+  // Die IP-Adresse setzt Vercel; lokal fehlt sie, dann zählen alle zusammen.
+  const sender = request.headers.get("x-real-ip") ?? "lokal";
+  if (tooMany(sender)) {
+    return Response.json({ ok: false, reason: "too-many" }, { status: 429 });
+  }
+
+  if (await isBot()) {
+    return Response.json({ ok: false, reason: "bot" }, { status: 403 });
+  }
+
   let payload: Payload;
   try {
-    payload = (await request.json()) as Payload;
+    payload = JSON.parse(body) as Payload;
   } catch {
     return Response.json({ ok: false, reason: "bad-request" }, { status: 400 });
   }
@@ -80,14 +124,14 @@ export async function POST(request: Request) {
     return Response.json({ ok: true });
   }
 
-  const name = clean(payload.name, MAX.name);
-  const email = clean(payload.email, MAX.email);
+  const name = cleanLine(payload.name, MAX.name);
+  const email = cleanLine(payload.email, MAX.email);
   const message = clean(payload.message, MAX.message);
-  const quantity = clean(payload.quantity, MAX.quantity);
-  const address = clean(payload.address, MAX.address);
-  const phone = clean(payload.phone, MAX.phone);
-  const place = clean(payload.place, MAX.place);
-  const source = clean(payload.source, MAX.source);
+  const quantity = cleanLine(payload.quantity, MAX.quantity);
+  const address = cleanLine(payload.address, MAX.address);
+  const phone = cleanLine(payload.phone, MAX.phone);
+  const place = cleanLine(payload.place, MAX.place);
+  const source = cleanLine(payload.source, MAX.source);
   const topic: Topic =
     payload.topic === "most"
       ? "most"

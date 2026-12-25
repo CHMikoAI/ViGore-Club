@@ -190,6 +190,23 @@ CONTACT_FROM=website@vigore-club.ch
 
 Mehr ist nicht nötig. Details in `src/app/api/kontakt/route.ts`.
 
+**Spam-Schutz:** Beim Absenden prüft Vercel BotID unsichtbar, ob ein Mensch
+davorsitzt (`src/instrumentation-client.ts`), und pro Absender gehen höchstens
+fünf Nachrichten in zehn Minuten durch. Lokal ist die Prüfung ausgeschaltet. Wer
+fälschlich hängen bleibt, sieht die Fehlermeldung mit eurer Mailadresse.
+
+---
+
+## Bei Google gefunden werden
+
+`/sitemap.xml` und `/robots.txt` entstehen von selbst aus `src/app/sitemap.ts`
+und `src/app/robots.ts`; neue Projekte kommen automatisch dazu. Die Angaben zum
+Club (Name, Logo, Ort) stehen in `src/components/StructuredData.tsx`.
+
+Einmal von Hand nötig: in der [Google Search
+Console](https://search.google.com/search-console) unter «Sitemaps» die Adresse
+`https://vigore-club.ch/sitemap.xml` einreichen.
+
 ---
 
 ## Veröffentlichen (Vercel)
