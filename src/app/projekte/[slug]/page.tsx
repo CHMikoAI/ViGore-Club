@@ -90,11 +90,13 @@ export default async function ProjectPage({ params }: Params) {
 
       {project.hero ? (
         <Container>
+          {/* Ohne Einblenden: das Kopfbild ist das Erste, was man sieht. */}
           <Figure
-            src={project.hero}
+            src={project.heroWide ?? project.hero}
             alt={project.title}
             ratio="21/9"
             priority
+            reveal={false}
             sizes="(max-width: 1400px) 100vw, 1400px"
           />
         </Container>

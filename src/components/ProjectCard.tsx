@@ -26,11 +26,9 @@ import {
 export default function ProjectCard({
   project,
   delay = 0,
-  priority = false,
 }: {
   project: Project;
   delay?: number;
-  priority?: boolean;
 }) {
   const updated = lastUpdatedAt(project);
   const linked = hasPage(project);
@@ -48,8 +46,7 @@ export default function ProjectCard({
                 alt={project.title}
                 ratio="4/5"
                 reveal={false}
-                priority={priority}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 21rem"
               />
             </div>
 

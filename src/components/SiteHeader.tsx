@@ -104,6 +104,9 @@ export default function SiteHeader() {
               width={1938}
               height={653}
               priority
+              // Im Header höchstens 9rem breit – ohne die Angabe lädt der
+              // Browser das Logo in voller Grösse.
+              sizes="9rem"
               className="h-10 w-auto brightness-0 invert md:h-12"
             />
           </Link>

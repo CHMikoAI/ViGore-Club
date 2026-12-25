@@ -61,7 +61,8 @@ export default function FigureView({
 
   if (exists) {
     return (
-      <div className={`${shape} ${className}`}>
+      // Der Grundton zeigt die Fläche, solange das Foto noch lädt.
+      <div className={`${shape} ${className} bg-line/50`}>
         <Image
           src={src}
           alt={alt}

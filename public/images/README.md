@@ -30,6 +30,7 @@ images/
    ├─ trueffelplantage/
    │  ├─ hero.jpg          Kopfbild – auf der Karte und oben auf der Seite
    │  │                    (Kopie von 2026-07-11-01.jpg; gern austauschen)
+   │  ├─ hero-breit.jpg    Dasselbe, auf 21:9 geschnitten, für die Projektseite
    │  ├─ 2026-04-04-01.jpg Pflanztag, fünf Bilder in der Reihenfolge des Tages
    │  ├─ …
    │  ├─ 2026-04-04-05.jpg
@@ -44,6 +45,7 @@ images/
    │
    └─ most/
       ├─ hero.jpg
+      ├─ hero-breit.jpg
       ├─ 2026-09-05-01.jpg Der Mosterei-Tag, neun Bilder in der Reihenfolge
       ├─ …                 des Tages
       ├─ 2026-09-05-09.jpg
@@ -63,6 +65,10 @@ muss `logo.png` neu erzeugt werden (Weiss → Transparenz, Rand wegschneiden).
 |---|---|---|
 | `hero.jpg` | Projektkarte (hochkant beschnitten) **und** oben auf der Projektseite (sehr breit beschnitten) | Querformat, mit Luft am Rand |
 | `JJJJ-MM-TT-01.jpg` … | Beim Update im Verlauf – das Datum ist das des Updates | Hochkant (4:5); ein einzelnes Bild wird quer (4:3) gezeigt |
+
+**Neues Kopfbild?** Dann auch `hero-breit.jpg` ersetzen (21:9, zum Beispiel
+1800 × 771). Oder die Zeile `heroWide` in `projects.ts` löschen – dann nimmt die
+Seite `hero.jpg`, lädt aber deutlich mehr Daten.
 
 Es gibt bewusst keine Galerie neben dem Verlauf: **jedes Foto gehört zu einem
 Update.** Wer Fotos von einem Tag hat, schreibt ein kurzes Update zu diesem Tag

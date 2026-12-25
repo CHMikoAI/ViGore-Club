@@ -62,7 +62,6 @@ export default function ProjectsPage() {
                 key={project.slug}
                 project={project}
                 delay={i * 80}
-                priority={i < 2}
               />
             ))}
           </div>

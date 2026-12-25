@@ -89,6 +89,12 @@ export type Project = {
   summary: string;
   /** Kopfbild. Fehlt es bei einem angeteaserten Projekt, zeigt die Karte `teaser`. */
   hero?: string;
+  /**
+   * Das Kopfbild fertig auf 21:9 zugeschnitten, für die Projektseite. Freiwillig:
+   * Fehlt es, wird `hero` genommen – dann lädt der Browser aber auch die Teile
+   * mit, die gar nicht zu sehen sind.
+   */
+  heroWide?: string;
   /** Steht gross auf der Karte, solange es kein Kopfbild gibt – etwa ein Jahr. */
   teaser?: string;
   /** Ein Satz unter dem Titel der Detailseite. */
@@ -128,6 +134,7 @@ export const projects: Project[] = [
       "Unser erstes Projekt. Haselnusssträucher, an den Wurzeln mit Trüffelpilz " +
       "geimpft, von Hand gesetzt – und ein Ergebnis, auf das wir Jahre warten.",
     hero: "/images/projekte/trueffelplantage/hero.jpg",
+    heroWide: "/images/projekte/trueffelplantage/hero-breit.jpg",
     intro: "Trüffel belohnen keine Ungeduld. Genau deshalb standen sie am Anfang.",
     about: [
       "Wir wollten kein Projekt, das man an einem Wochenende abhaken kann. Eine Trüffelplantage ist das Gegenteil: Zwischen dem Setzen und der ersten Ernte liegen Jahre, in denen es nichts zu feiern gibt – und in denen man trotzdem regelmässig hinfahren muss. Wer da dranbleibt, meint es ernst.",
@@ -261,6 +268,7 @@ export const projects: Project[] = [
       "Ein Tag in der Mosterei: vormittags Äpfel gelesen, nachmittags nach " +
       "alter Art gepresst. Jetzt erhältlich – der Erlös geht in die Clubkasse.",
     hero: "/images/projekte/most/hero.jpg",
+    heroWide: "/images/projekte/most/hero-breit.jpg",
     intro:
       "Am Morgen auf der Wiese, am Nachmittag an der Presse. Ein Tag, an dem " +
       "niemand aufs Handy geschaut hat.",

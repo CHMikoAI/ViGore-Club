@@ -29,6 +29,8 @@ export type GalleryPhoto = {
   alt: string;
   caption?: string;
   exists: boolean;
+  /** Querformat: wird im hochkanten Rahmen beschnitten, braucht mehr Breite. */
+  landscape?: boolean;
 };
 
 /**
@@ -71,6 +73,19 @@ export default function Gallery({ photos }: { photos: GalleryPhoto[] }) {
     count === 1
       ? "mx-auto max-w-xl"
       : "flex flex-wrap justify-center gap-4";
+  // Wie breit ein Bild höchstens steht – danach wählt der Browser die Datei.
+  // Ein Querformat füllt den hochkanten Rahmen über die Höhe und ragt seitlich
+  // hinaus: es muss gut anderthalbmal so breit sein, sonst wirkt es unscharf.
+  const sizesFor = (landscape = false) =>
+    count === 1
+      ? "(max-width: 640px) 100vw, 36rem"
+      : count === 2
+        ? landscape
+          ? "(max-width: 640px) 170vw, 40rem"
+          : "(max-width: 640px) 100vw, 25rem"
+        : landscape
+          ? "(max-width: 640px) 170vw, (max-width: 768px) 85vw, 26rem"
+          : "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 20rem";
   const item =
     count === 1
       ? ""
@@ -147,7 +162,7 @@ export default function Gallery({ photos }: { photos: GalleryPhoto[] }) {
                       alt={photo.alt}
                       exists
                       ratio={ratio}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes={sizesFor(photo.landscape)}
                     />
                   </div>
                 </button>
@@ -157,7 +172,6 @@ export default function Gallery({ photos }: { photos: GalleryPhoto[] }) {
                   alt={photo.alt}
                   exists={false}
                   ratio={ratio}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
               )}
 
@@ -192,7 +206,7 @@ export default function Gallery({ photos }: { photos: GalleryPhoto[] }) {
                 src={shown.src}
                 alt={shown.alt}
                 fill
-                sizes="100vw"
+                sizes="(max-width: 1024px) 100vw, 1024px"
                 className="object-contain"
               />
             </div>

@@ -51,14 +51,17 @@ export default function Reveal({
           }
         }
       },
-      // Erst auslösen, wenn das Element ein Stück im Bild ist – sonst ist die
-      // Animation vorbei, bevor man hinschaut.
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+      // Text erst auslösen, wenn er ein Stück im Bild ist – sonst ist die
+      // Animation vorbei, bevor man hinschaut. Bilder sofort an der Kante:
+      // eine leere Fläche liest man als „lädt noch".
+      variant === "image"
+        ? { rootMargin: "0px", threshold: 0 }
+        : { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [variant]);
 
   const style = delay
     ? ({ "--reveal-delay": `${delay}ms` } as React.CSSProperties)

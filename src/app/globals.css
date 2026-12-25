@@ -463,7 +463,8 @@ body {
 }
 
 /* Bild-Reveal: die Maske fährt auf, das Bild fährt die letzten Prozent Zoom
-   zurück. Ruhiger als ein Fade, und es sieht nach Absicht aus.
+   zurück. Ruhiger als ein Fade, und es sieht nach Absicht aus. Bewusst kurz:
+   länger als gut eine halbe Sekunde wirkt es, als lade das Bild noch.
 
    Wichtig: .reveal-image-root ist das beobachtete Element und bleibt
    unbeschnitten; der Beschnitt sitzt eine Ebene tiefer. Lägen beide auf
@@ -472,7 +473,7 @@ body {
    für immer zugeklappt. */
 .reveal-image {
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 1000ms var(--ease-club);
+  transition: clip-path 550ms var(--ease-club);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal-image-root.is-visible .reveal-image {
@@ -480,7 +481,7 @@ body {
 }
 .reveal-image img {
   transform: scale(1.06);
-  transition: transform 1400ms var(--ease-club);
+  transition: transform 900ms var(--ease-club);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal-image-root.is-visible img {
