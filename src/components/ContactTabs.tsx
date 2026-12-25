@@ -37,7 +37,7 @@ export default function ContactTabs() {
             href={tab.href}
             scroll={false}
             aria-current={active ? "page" : undefined}
-            className={`flex min-h-12 items-center justify-center border border-line px-2 py-3 text-center text-[0.625rem] uppercase leading-tight tracking-[0.14em] transition-colors duration-200 sm:px-3 sm:text-[0.6875rem] ${
+            className={`flex min-h-12 items-center justify-center border border-line px-2 py-3 text-center text-label uppercase leading-tight tracking-[0.04em] transition-colors duration-200 sm:px-3 sm:tracking-[0.14em] ${
               i > 0 ? "border-l-0" : ""
             } ${
               active

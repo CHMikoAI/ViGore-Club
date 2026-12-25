@@ -59,7 +59,7 @@ export default function LatestUpdate({ number }: { number?: string }) {
             ) : null}
 
             <div className="flex min-w-0 flex-1 flex-col justify-center px-5 py-5 sm:px-8 sm:py-6">
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] uppercase tracking-[0.16em]">
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-label uppercase tracking-[0.16em]">
                 <time dateTime={item.date} className="text-muted">
                   {formatDate(item.date)}
                 </time>
@@ -78,7 +78,7 @@ export default function LatestUpdate({ number }: { number?: string }) {
                 {item.body[0]}
               </p>
 
-              <span className="mt-4 inline-flex items-center gap-2 text-[0.6875rem] uppercase tracking-[0.16em] text-accent">
+              <span className="mt-4 inline-flex items-center gap-2 text-label uppercase tracking-[0.16em] text-accent">
                 <span className="link-underline">Weiterlesen</span>
                 <svg
                   viewBox="0 0 24 24"

@@ -29,7 +29,7 @@ export default function DatenschutzPage() {
     <Section band="cream" className="!pt-16 md:!pt-24">
       <Container>
         <div className="mx-auto max-w-2xl">
-          <h1 className="display-2 text-center">Datenschutzbestimmungen</h1>
+          <h1 className="display-2 text-center">Datenschutz&shy;bestimmungen</h1>
 
           <p className="lede mt-8 text-center">
             Der Schutz deiner Personendaten ist uns ein wichtiges Anliegen. In
@@ -55,7 +55,7 @@ export default function DatenschutzPage() {
               </p>
               <p className="mt-4">
                 E-Mail:{" "}
-                <a href={`mailto:${site.email}`} className="link-quiet text-accent">
+                <a href={`mailto:${site.email}`} className="link-quiet tap text-accent">
                   {site.email}
                 </a>
               </p>
@@ -121,7 +121,7 @@ export default function DatenschutzPage() {
                   href="https://vercel.com/docs/analytics/privacy-policy"
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="link-quiet text-accent"
+                  className="link-quiet tap text-accent"
                 >
                   vercel.com/docs/analytics/privacy-policy
                 </a>
@@ -206,7 +206,7 @@ export default function DatenschutzPage() {
               </ul>
               <p className="mt-4">
                 Anfragen kannst du jederzeit per E-Mail an{" "}
-                <a href={`mailto:${site.email}`} className="link-quiet text-accent">
+                <a href={`mailto:${site.email}`} className="link-quiet tap text-accent">
                   {site.email}
                 </a>{" "}
                 richten.

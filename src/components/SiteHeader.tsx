@@ -90,7 +90,7 @@ export default function SiteHeader() {
           <Link
             href="/"
             aria-label={`${site.name} – zur Startseite`}
-            className="shrink-0 px-4 transition-opacity duration-200 hover:opacity-80 md:px-6"
+            className="flex min-h-11 shrink-0 items-center px-4 transition-opacity duration-200 hover:opacity-80 md:px-6"
           >
             {/* logo.png ist aus ViGORE_Logos.png (im selben Ordner) erzeugt:
                 freigestellt und auf den Inhalt beschnitten. Die Quelldatei
@@ -180,9 +180,14 @@ export default function SiteHeader() {
         ein- und ausgeblendet, damit der Übergang laufen kann; `inert`
         nimmt es im geschlossenen Zustand aus Tastatur und Vorlesesoftware.
 
-        Der Aufbau folgt der übrigen Seite: Ornament, dann die Punkte mit
-        ihren Nummern zwischen Haarlinien, unten der direkte Draht. Die
-        Punkte steigen nacheinander auf.
+        Der Aufbau folgt der übrigen Seite: Ornament, dann die Punkte
+        zwischen Haarlinien, unten der direkte Draht. Die Punkte steigen
+        nacheinander auf.
+
+        Mittig sitzt der Inhalt über mt-auto und mb-auto, nicht über
+        justify-center: Ist der Bildschirm zu niedrig (Handy quer), liesse
+        justify-center den Anfang nach oben hinausragen, wohin man nicht
+        scrollen kann.
       */}
       <div
         id="mobile-menu"
@@ -191,9 +196,9 @@ export default function SiteHeader() {
           open ? "menu-open visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <div className="flex h-full flex-col justify-center overflow-y-auto px-5 pb-16 pt-28 text-center">
+        <div className="flex h-full flex-col overflow-y-auto overscroll-contain px-5 pb-16 pt-28 text-center short:pb-8 short:pt-24">
           <div
-            className={`ornament menu-stagger ${open ? "is-visible" : ""}`}
+            className={`ornament menu-stagger mt-auto ${open ? "is-visible" : ""}`}
             style={{ transitionDelay: open ? "60ms" : "0ms" }}
           >
             <span aria-hidden className="ornament-rule ornament-rule--left" />
@@ -201,13 +206,13 @@ export default function SiteHeader() {
             <span aria-hidden className="ornament-rule ornament-rule--right" />
           </div>
 
-          <nav aria-label="Hauptnavigation" className="mt-10">
+          <nav aria-label="Hauptnavigation" className="mt-10 short:mt-5">
             {navigation.map((item, i) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className="menu-link menu-stagger group border-b border-line py-5 first:border-t"
+                className="menu-link menu-stagger group border-b border-line py-5 first:border-t short:py-2.5"
                 style={{ transitionDelay: open ? `${140 + i * 70}ms` : "0ms" }}
               >
                 <span aria-hidden className="ornament-rule ornament-rule--left" />
@@ -228,7 +233,7 @@ export default function SiteHeader() {
           {/* Der Mitgliederbereich als Knopf unter der Liste – derselbe
               Umriss wie im Header, hier in voller Grösse. */}
           <div
-            className="menu-stagger mt-10 flex justify-center"
+            className="menu-stagger mt-10 flex justify-center short:mt-6"
             style={{ transitionDelay: open ? `${140 + navigation.length * 70}ms` : "0ms" }}
           >
             <Link
@@ -246,12 +251,12 @@ export default function SiteHeader() {
           </div>
 
           <div
-            className="menu-stagger mt-12 space-y-1"
+            className="menu-stagger mb-auto mt-12 space-y-1 short:mt-6"
             style={{ transitionDelay: open ? `${220 + navigation.length * 70}ms` : "0ms" }}
           >
             <a
               href={`mailto:${site.email}`}
-              className="link-quiet inline-block text-accent"
+              className="link-quiet tap inline-block text-accent"
             >
               {site.email}
             </a>

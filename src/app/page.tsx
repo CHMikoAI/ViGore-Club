@@ -42,8 +42,8 @@ export default function HomePage() {
       <StructuredData data={clubData()} />
 
       {/* ── Hero · Ansprache ──────────────────────────────────────────────── */}
-      <section className="band-espresso flex min-h-[max(650px,90svh)] items-center">
-        <Container className="py-24 text-center">
+      <section className="band-espresso flex min-h-[max(650px,90svh)] items-center short:min-h-0">
+        <Container className="py-24 text-center short:py-12">
           <Reveal>
             <div className="ornament">
               <span aria-hidden className="ornament-rule ornament-rule--left" />
@@ -149,7 +149,7 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal delay={200}>
-              <figcaption className="mt-9 text-[0.6875rem] uppercase tracking-[0.18em]">
+              <figcaption className="mt-9 text-label uppercase tracking-[0.18em]">
                 <span className="text-on-surface">{quote.author}</span>
                 <span className="text-muted"> · {quote.role}</span>
               </figcaption>

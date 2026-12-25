@@ -87,7 +87,7 @@ export default function ProjectCard({
               Raster trotz unterschiedlich langer Texte bündig abschliessen. */}
           <div className="mt-auto flex flex-col items-center gap-2 pt-6">
             {linked ? (
-            <span className="inline-flex items-center gap-2 text-[0.6875rem] uppercase tracking-[0.16em] text-accent">
+            <span className="inline-flex items-center gap-2 text-label uppercase tracking-[0.16em] text-accent">
               Ansehen
               <svg
                 viewBox="0 0 24 24"
@@ -109,7 +109,7 @@ export default function ProjectCard({
             {updated ? (
               <time
                 dateTime={updated}
-                className="text-[0.6875rem] uppercase tracking-[0.12em] text-muted"
+                className="text-label uppercase tracking-[0.12em] text-muted"
               >
                 {formatDate(updated)}
               </time>

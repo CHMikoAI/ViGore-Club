@@ -28,25 +28,27 @@ export default function SiteFooter() {
     <footer className="relative overflow-hidden border-t border-line bg-cream">
       <div className="mx-auto max-w-[1400px] px-5 pt-10 md:px-8">
         <div className="flex flex-wrap items-start justify-between gap-10 text-sm">
-          <div className="space-y-6">
-            <div className="space-y-1">
+          <div className="space-y-3 md:space-y-6">
+            {/* Auf dem Handy sind die Links 44px hoch, damit der Daumen sie
+                trifft; ab Tablet stehen sie so dicht wie der Text. */}
+            <div className="md:space-y-1">
               <a
                 href={`mailto:${site.email}`}
-                className="link-quiet block text-accent"
+                className="flex min-h-11 items-center text-accent md:min-h-0"
               >
-                {site.email}
+                <span className="link-quiet w-full">{site.email}</span>
               </a>
               <p className="text-muted">{site.location}</p>
             </div>
 
-            <div className="space-y-2">
+            <div className="md:space-y-2">
               {legalLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="link-quiet block font-medium"
+                  className="flex min-h-11 items-center font-medium md:min-h-0"
                 >
-                  {link.label}
+                  <span className="link-quiet w-full">{link.label}</span>
                 </Link>
               ))}
             </div>

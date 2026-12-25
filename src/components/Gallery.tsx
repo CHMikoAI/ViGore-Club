@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type TouchEvent,
+} from "react";
 import FigureView, { type Ratio } from "./FigureView";
 import Reveal from "./Reveal";
 
@@ -11,7 +17,7 @@ import Reveal from "./Reveal";
  * Jedes Bild ist ein Knopf. Der öffnet ein <dialog> mit dem Bild in voller
  * Grösse, der Unterschrift und – bei mehreren – Pfeilen nach links und
  * rechts. Escape und ein Klick neben das Bild schliessen wieder; die
- * Pfeiltasten blättern. Der Browser kümmert sich um den Rest: <dialog>
+ * Pfeiltasten blättern, auf dem Handy auch Wischen. Der Browser kümmert sich um den Rest: <dialog>
  * hält den Fokus im Fenster und gibt ihn danach zurück.
  *
  * Bilder, die noch fehlen, zeigen den Platzhalter und lassen sich nicht
@@ -64,6 +70,7 @@ function isOnPicture(
 export default function Gallery({ photos }: { photos: GalleryPhoto[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const count = photos.length;
   const ratio: Ratio = count === 1 ? "4/3" : "4/5";
@@ -141,6 +148,25 @@ export default function Gallery({ photos }: { photos: GalleryPhoto[] }) {
     };
   }, [current, step, close]);
 
+  // Wischen blättert. Zwei Finger oder ein vergrössertes Bild heissen dagegen:
+  // Da will jemand genauer hinschauen – dann bleibt das Bild stehen.
+  const onTouchStart = (e: TouchEvent) => {
+    const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+    const { clientX: x, clientY: y } = e.touches[0];
+    touchStart.current = e.touches.length === 1 && !zoomed ? { x, y } : null;
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || count < 2) return;
+
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      step(dx < 0 ? 1 : -1);
+    }
+  };
+
   const shown = current === null ? null : photos[current];
 
   return (
@@ -196,6 +222,8 @@ export default function Gallery({ photos }: { photos: GalleryPhoto[] }) {
           if (target instanceof HTMLImageElement && isOnPicture(target, e)) return;
           close();
         }}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
         aria-label={shown?.caption ?? shown?.alt}
         className="lightbox"
       >
@@ -216,7 +244,7 @@ export default function Gallery({ photos }: { photos: GalleryPhoto[] }) {
                 <p className="text-sm leading-snug text-cream/85">{shown.caption}</p>
               ) : null}
               {count > 1 ? (
-                <p className="text-[0.6875rem] uppercase tracking-[0.16em] text-cream/50">
+                <p className="text-label uppercase tracking-[0.16em] text-cream/50">
                   {current! + 1} / {count}
                 </p>
               ) : null}

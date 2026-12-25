@@ -30,7 +30,7 @@ export default function ImpressumPage() {
               </p>
               <p className="mt-4">
                 <span className="text-muted">E-Mail: </span>
-                <a href={`mailto:${site.email}`} className="link-quiet text-accent">
+                <a href={`mailto:${site.email}`} className="link-quiet tap text-accent">
                   {site.email}
                 </a>
               </p>

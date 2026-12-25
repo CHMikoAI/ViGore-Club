@@ -31,7 +31,7 @@ export default function ContactLayout({ children }: { children: ReactNode }) {
               <p className="eyebrow">Direkt</p>
               <a
                 href={`mailto:${site.email}`}
-                className="link-quiet mt-2 inline-block text-[1.0625rem]"
+                className="link-quiet tap mt-2 inline-block text-[1.0625rem]"
               >
                 {site.email}
               </a>

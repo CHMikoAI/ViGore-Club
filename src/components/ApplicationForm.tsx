@@ -174,11 +174,16 @@ export default function ApplicationForm() {
           type="checkbox"
           name="gelesen"
           required
-          className="mt-1 h-4 w-4 shrink-0 accent-brass"
+          className="mt-0.5 h-5 w-5 shrink-0 accent-brass"
         />
         <span>
           Ich habe gelesen,{" "}
-          <Link href="/club#fuer-wen" className="link-quiet text-on-surface">
+          {/* Kein link-quiet: Der Link läuft auf dem Handy über zwei Zeilen,
+              und die gezeichnete Linie sässe nur unter der letzten. */}
+          <Link
+            href="/club#fuer-wen"
+            className="text-on-surface underline decoration-current/30 underline-offset-4 transition-colors duration-200 hover:decoration-current"
+          >
             für wen der Club passt und für wen eher nicht
           </Link>
           .

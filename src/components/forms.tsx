@@ -18,7 +18,7 @@ export const FIELD =
   "placeholder:text-muted/90 transition-colors duration-200 focus:border-accent focus:outline-none";
 
 export const LABEL =
-  "block text-[0.6875rem] uppercase tracking-[0.16em] text-muted";
+  "block text-label uppercase tracking-[0.16em] text-muted";
 
 /** Klammer für den Zusatz „(optional)" hinter einer Beschriftung. */
 export function Optional() {

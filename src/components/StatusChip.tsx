@@ -16,7 +16,7 @@ const DOT: Record<ProjectStatus, string> = {
 
 export default function StatusChip({ status }: { status: ProjectStatus }) {
   return (
-    <span className="inline-flex items-center gap-2 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted">
+    <span className="inline-flex items-center gap-2 text-label font-medium uppercase tracking-[0.16em] text-muted">
       <span className={`h-1.5 w-1.5 rounded-full ${DOT[status]}`} aria-hidden />
       {STATUS_LABELS[status]}
     </span>

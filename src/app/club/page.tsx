@@ -106,7 +106,7 @@ export default function ClubPage() {
             {rhythm.map((entry, i) => (
               <Reveal key={entry.what} delay={i * 80}>
                 <div className="border-b border-line py-8 text-center last:border-0">
-                  <span className="text-[0.6875rem] uppercase tracking-[0.16em] text-accent">
+                  <span className="text-label uppercase tracking-[0.16em] text-accent">
                     {entry.when}
                   </span>
                   <h3 className="display-4 mt-2">{entry.what}</h3>

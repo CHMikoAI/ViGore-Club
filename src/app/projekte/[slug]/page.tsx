@@ -211,7 +211,7 @@ export default async function ProjectPage({ params }: Params) {
                     <div className="text-center">
                       <time
                         dateTime={update.date}
-                        className="text-[0.6875rem] uppercase tracking-[0.16em] text-muted"
+                        className="text-label uppercase tracking-[0.16em] text-muted"
                       >
                         {formatDate(update.date)}
                       </time>

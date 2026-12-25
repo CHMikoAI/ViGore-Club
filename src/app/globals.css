@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* `short:` – das Handy im Querformat. Dort ist die Höhe knapp, nicht die
+   Breite; Abstände, die im Hochformat grosszügig wirken, füllen sonst den
+   ganzen Bildschirm. */
+@custom-variant short (@media (max-height: 500px));
+
 /* ═══════════════════════════════════════════════════════════════════════════
    ViGORE Club – Design-Tokens
 
@@ -34,6 +39,11 @@
   --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  /* Die kleinen Beschriftungen in Grossbuchstaben: Abschnittsmarken, Daten,
+     Formularfelder. Als `text-label` benutzen. Auf dem Handy 12px – darunter
+     wird es mühsam –, ab Tablet 11px (gleich unter diesem Block). */
+  --text-label: 0.75rem;
+
   /* ── Bewegung ─────────────────────────────────────────────────────────────
      Ein einziges Easing für alles: startet zügig, kommt weich zur Ruhe.
      Das ist der Unterschied zwischen „animiert" und „teuer". */
@@ -43,6 +53,12 @@
      bei Gewicht 700 und Laufweite -0.04em gemessen. Daraus rechnet .wordmark
      im Footer die Grösse, die exakt die Inhaltsbreite ergibt. */
   --wordmark-ratio: 3.401;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-label: 0.6875rem;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -68,6 +84,9 @@ body {
   /* Kein horizontales Scrollen – der riesige Footer-Schriftzug und die
      Vollbild-Bilder ragen sonst auf schmalen Geräten hinaus. */
   overflow-x: hidden;
+  /* Ein Wort, das breiter ist als der Bildschirm, bricht um, statt am Rand
+     abgeschnitten zu werden. */
+  overflow-wrap: break-word;
 }
 
 ::selection {
@@ -258,12 +277,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.125rem;
+  gap: clamp(0.75rem, 3vw, 1.125rem);
 }
 
 .ornament-rule {
   height: 1px;
-  width: clamp(1.75rem, 6vw, 3.5rem);
+  width: clamp(1.25rem, 6vw, 3.5rem);
   flex: none;
   background-color: var(--color-accent);
   opacity: 0.55;
@@ -352,11 +371,16 @@ body {
    Dieses eine Detail lässt die Seite massgeschneidert wirken. */
 .eyebrow {
   font-family: var(--font-body);
-  font-size: 0.6875rem;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-accent);
+}
+@media (min-width: 48rem) {
+  .eyebrow {
+    letter-spacing: 0.18em;
+  }
 }
 
 /* Vorspann-Absatz – etwas grösser als Fliesstext, ruhiger Zeilenfall. */
@@ -441,6 +465,18 @@ body {
 .link-quiet:hover::after,
 .link-quiet:focus-visible::after {
   opacity: 1;
+}
+
+/* Vergrössert die Trefferfläche eines einzeln stehenden Links auf gut 44px,
+   ohne dass er grösser aussieht oder etwas verschiebt. Nicht für Links, die
+   dicht übereinander stehen – dort überlappten sich die Flächen. */
+.tap {
+  position: relative;
+}
+.tap::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -0.5rem;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
