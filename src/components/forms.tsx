@@ -143,7 +143,7 @@ export function HandoffNotice() {
     <div className="border border-accent/40 bg-surface p-8 text-center">
       <p className="display-4">Dein Mailprogramm ist offen.</p>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-        Die Nachricht ist fertig vorbereitet – du musst sie nur noch
+        Die Nachricht ist fertig vorbereitet, du musst sie nur noch
         abschicken. Falls sich nichts geöffnet hat, schreib uns direkt an{" "}
         <a href={`mailto:${site.email}`} className="link-quiet text-accent">
           {site.email}

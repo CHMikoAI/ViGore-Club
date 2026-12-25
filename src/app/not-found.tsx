@@ -8,8 +8,8 @@ export default function NotFound() {
           <p className="eyebrow">404</p>
           <h1 className="display-2 mt-6">Diese Seite gibt es nicht.</h1>
           <p className="lede mx-auto mt-6">
-            Vielleicht ist sie umgezogen, vielleicht hat sie nie existiert.
-            Zurück auf festen Boden:
+            Entweder hast du dich vertippt oder wir haben sie verlegt. Wir tippen
+            auf uns.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <ButtonLink href="/">Zur Startseite</ButtonLink>

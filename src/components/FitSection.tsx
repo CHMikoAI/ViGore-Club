@@ -31,7 +31,7 @@ export default function FitSection({ number }: { number?: string }) {
           number={number}
           label="Für wen"
           heading="Passen wir zusammen?"
-          lede="Nicht jede Club-Mitgliedschaft ist die richtige. Und das ist gut so. Uns sind gemeinsame Werte, gegenseitiges Vertrauen und eine klare Haltung wichtig. Hier erfährst du, was uns ausmacht."
+          lede="Nicht jeder Club passt zu jedem, und das ist völlig in Ordnung. Lies kurz durch, dann wissen wir es beide schneller."
         />
 
         <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">

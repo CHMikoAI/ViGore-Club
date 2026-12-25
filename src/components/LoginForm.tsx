@@ -63,8 +63,8 @@ export default function LoginForm() {
           role="status"
           className="border border-accent/40 px-4 py-3 text-sm leading-relaxed text-muted"
         >
-          Der Mitgliederbereich ist noch im Aufbau. Sobald er steht, bekommst
-          du deine Zugangsdaten von uns – du musst nichts weiter tun.
+          Der Mitgliederbereich ist noch eine Baustelle. Sobald man ihn betreten
+          kann, bekommst du deine Zugangsdaten von uns.
         </p>
       ) : null}
 

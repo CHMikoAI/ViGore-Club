@@ -13,27 +13,27 @@ export type Value = {
 export const values: Value[] = [
   {
     title: "Verantwortung",
-    body: "Für das eigene Leben, die eigenen Entscheidungen, die eigenen Ergebnisse. Auch dann, wenn es unbequem wird.",
+    body: "Wer etwas anfängt, macht es fertig oder sagt rechtzeitig, dass er Hilfe braucht. Beides ist in Ordnung.",
   },
   {
     title: "Ehrlichkeit",
-    body: "Wir sagen, was ist. Freundlich im Ton, klar in der Sache – auch wenn Schweigen einfacher wäre.",
+    body: "Wenn deine Idee nichts taugt, erfährst du es von uns. Nett verpackt, aber du erfährst es.",
   },
   {
     title: "Verlässlichkeit",
-    body: "Zugesagt heisst gekommen. Ein Club steht und fällt damit, dass man sich aufeinander verlassen kann.",
+    body: "Zugesagt heisst gekommen. Auch wenn der Wecker unanständig früh geht.",
   },
   {
     title: "Mut",
-    body: "Sich dem stellen, was Mühe macht. Und zugeben dürfen, dass es Mühe macht.",
+    body: "Etwas anfangen, das man noch nie gemacht hat. Und es zugeben, wenn man nicht mehr weiterweiss.",
   },
   {
     title: "Brüderlichkeit",
-    body: "Ehrliches Feedback, wenn es nötig ist. Und jemand, der mitanpackt, wenn es nötig ist.",
+    body: "Wir ziehen uns gern gegenseitig auf. Braucht einer Hilfe, stehen dieselben Leute vor seiner Tür.",
   },
   {
     title: "Wachstum",
-    body: "Nicht in allem und nicht sofort. Aber stetig, und so, dass man es nach einem Jahr sieht.",
+    body: "Jedes Jahr etwas können, das vorher nicht ging. Most pressen zum Beispiel, oder beim Padel eine Rückhand, die übers Netz kommt.",
   },
 ];
 
@@ -44,22 +44,22 @@ export const rhythm: { when: string; what: string; body: string }[] = [
   {
     when: "Wöchentlich",
     what: "Padel",
-    body: "Fixer Termin auf dem Platz. Kein Anlass nötig, keine Anmeldung, keine Agenda.",
+    body: "Fixer Termin, jede Woche. Das Niveau schwankt, der Ehrgeiz leider nicht.",
   },
   {
     when: "Monatlich",
     what: "Clubabend",
-    body: "Wir setzen uns zusammen. Es gibt ein Thema – und keinen Zwang, etwas vorzuweisen.",
+    body: "Wir sitzen zusammen und nehmen uns ein Thema vor. Nach einer Stunde sind wir meistens bei einem anderen.",
   },
   {
     when: "Je nach Bedarf",
     what: "Projektarbeit",
-    body: "Wenn ein Projekt etwas braucht, wird angepackt. Mal ein Nachmittag, mal ein ganzes Wochenende – der Kern des Ganzen.",
+    body: "Ruft die Plantage, gehen wir. Mal für einen Nachmittag, mal für ein ganzes Wochenende.",
   },
   {
     when: "Einmal im Jahr",
     what: "Clubausflug",
-    body: "Mindestens einmal jährlich mehrere Tage weg. Genug Zeit, dass die Gespräche über den Small Talk hinauskommen.",
+    body: "Ein paar Tage weg, alle zusammen. Lang genug für die Gespräche, für die sonst keiner Zeit hat.",
   },
 ];
 
@@ -81,21 +81,21 @@ export const trip: {
   label: "Clubausflug 2026",
   title: "Vier Tage Turin, ein Tag Trüffel",
   body: [
-    "Das Herzstück war ein Tag im Piemont, wo man von Trüffeln wirklich etwas versteht. Wir waren mit einem Trüffelsucher und seinem Hund im Wald und haben ihn alles gefragt, was wir für unsere eigene Plantage wissen wollten. Seither wissen wir ziemlich genau, worauf wir da warten.",
-    "Danach ging es zur Weindegustation. Die übrigen Tage gehörten Turin, samt Besuch im Stadion.",
+    "Einen Tag lang waren wir im Piemont mit einem Trüffelsucher und seinem Hund im Wald. Den Mann haben wir mit Fragen zu unserer Plantage gelöchert, der Hund hat in der Zwischenzeit gearbeitet. Seither wissen wir, worauf wir die nächsten Jahre warten.",
+    "Danach gab es eine Weindegustation, viel Turin und einen Besuch im Stadion. War auch schön.",
   ],
   images: [
     {
       src: "/images/ausfluege/2026-turin-01.jpg",
-      caption: "Der eigentliche Experte hat vier Pfoten.",
+      caption: "Der eine findet die Trüffel, der andere hat die Guetzli.",
     },
     {
       src: "/images/ausfluege/2026-turin-02.jpg",
-      caption: "Gefunden. So soll es bei uns auch einmal aussehen.",
+      caption: "So ungefähr stellen wir uns das bei uns auch vor.",
     },
     {
       src: "/images/ausfluege/2026-turin-03.jpg",
-      caption: "Und dafür der ganze Aufwand.",
+      caption: "Forschung am Endprodukt.",
     },
   ],
   link: { href: "/projekte/trueffelplantage", label: "Zu unserer Plantage" },
@@ -104,28 +104,28 @@ export const trip: {
 /**
  * Für wen der Club ist – und für wen eher nicht.
  *
- * Die Fassung stammt von Gianluca. Überschrift und Vorspann dazu stehen in
- * src/components/FitSection.tsx.
+ * Die Punkte stammen von Gianluca, im Ton an den Rest der Seite angeglichen.
+ * Überschrift und Vorspann dazu stehen in src/components/FitSection.tsx.
  */
 export const fit = {
   yes: {
     title: "Du passt zu uns, wenn …",
     items: [
-      "du gerne mitanpackst und Verantwortung übernimmst, auch wenn niemand zuschaut.",
-      "du zu deinem Wort stehst und Verlässlichkeit für dich selbstverständlich ist.",
-      "du offen kommunizierst, auch wenn einmal nicht alles nach Plan läuft.",
-      "du Freude an Trüffeln, Most und allem hast, was als Nächstes kommt, und dich dafür begeistern kannst.",
-      "du ehrliches Feedback schätzt und bereit bist, dich weiterzuentwickeln.",
+      "du gern mitanpackst und Verantwortung übernimmst, auch wenn gerade niemand ein Foto macht.",
+      "du zu deinem Wort stehst, auch wenn es am Samstagmorgen regnet.",
+      "du sagst, wenn etwas nicht läuft, bevor man es dir ansieht.",
+      "du dich für Trüffel und Most begeistern kannst, und für alles, was uns als Nächstes einfällt.",
+      "du ehrliches Feedback verträgst und etwas daraus machst.",
     ],
   },
   no: {
     title: "… eher nicht, wenn …",
     items: [
-      "du schnelle Lösungen erwartest, ohne selbst aktiv zu werden.",
-      "du nach einem starren Programm suchst, das dir jeden Schritt vorgibt.",
-      "du lieber beobachtest, statt selbst etwas zu bewegen.",
-      "du vor allem Kontakte knüpfen möchtest, ohne echtes Interesse am Club und der Gemeinschaft.",
-      "du konstruktive Rückmeldungen grundsätzlich als Kritik an deiner Person verstehst.",
+      "du schnelle Lösungen suchst und hoffst, dass sie jemand anders umsetzt.",
+      "du ein Programm erwartest, das dir jeden Schritt vorgibt. So weit voraus planen wir selbst nicht.",
+      "du lieber am Rand stehst und Tipps gibst.",
+      "du vor allem dein Netzwerk ausbauen willst. Visitenkarten werden bei uns nur dreckig.",
+      "du jede Rückmeldung als Angriff verstehst.",
     ],
   },
 };
@@ -136,20 +136,20 @@ export const fit = {
 export const approach: { title: string; body: string }[] = [
   {
     title: "Anpacken",
-    body: "Projekte, die man anfassen kann. Die Zeit kosten, dreckig machen und ohne uns nicht entstehen würden.",
+    body: "Wir suchen uns Projekte, nach denen man duschen muss. Gesessen wird unter der Woche schon genug.",
   },
   {
     title: "Vertrauen",
-    body: "Wer stundenlang nebeneinander arbeitet, redet irgendwann anders miteinander. Nicht, weil es jemand vorgibt.",
+    body: "Das kommt von selbst, wenn man zusammen Giesskannen einen Hang hochschleppt. Planen lässt es sich nicht.",
   },
   {
     title: "Rückhalt",
-    body: "Und dann ist da ein Kreis, in dem man auch sagen kann, dass es gerade nicht läuft. Darum geht es am Ende.",
+    body: "Läuft es bei einem gerade nicht, kann er das sagen. Dann wird zugehört, und die Sprüche kommen erst danach wieder.",
   },
 ];
 
 export const quote = {
-  text: "Waste no more time arguing what a good man should be. Be one.",
+  text: "Diskutiere nicht länger, was ein guter Mann ist. Sei einer.",
   author: "Marcus Aurelius",
   role: "Römischer Kaiser",
 };
@@ -175,7 +175,7 @@ export const founders = {
   names: ["Mirko", "Leonardo", "Gianluca"],
   image: "/images/allgemein/gruender.jpg",
   vision: [
-    "Wir drei kannten dasselbe Gefühl: viele Leute um sich herum – und trotzdem niemanden, mit dem man über das redet, was einen wirklich beschäftigt. Nicht aus bösem Willen. Es ergibt sich einfach nicht.",
-    "Irgendwann haben wir aufgehört, darauf zu warten, dass es sich ergibt. Der ViGORE Club ist das, was daraus geworden ist: ein fester Kreis, in dem man sich kennt, weil man miteinander arbeitet – und in dem gefragt wird, wie es einem geht, auch wenn die Antwort länger dauert als ein Satz.",
+    "Wir drei hatten immer genug Leute um uns herum. Aber kaum jemanden, mit dem man auch dann redet, wenn es gerade nicht läuft. Schuld ist daran keiner, es ergibt sich einfach nicht.",
+    "Irgendwann hatten wir keine Lust mehr zu warten und haben einen Club gegründet. Seither sehen wir uns jede Woche auf dem Padelplatz, diskutieren über Haselnusssträucher und fragen nach, wenn einer auffällig ruhig ist.",
   ],
 };

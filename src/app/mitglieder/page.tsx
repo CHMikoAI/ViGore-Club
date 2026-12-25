@@ -12,8 +12,7 @@ import { applicationSteps } from "@/content/mitglieder";
 export const metadata: Metadata = {
   title: "Mitgliederbereich",
   description:
-    "Anmeldung für Mitglieder des ViGORE Clubs – und der Weg hinein für " +
-    "alle, die dabei sein wollen.",
+    "Anmeldung für Mitglieder des ViGORE Clubs, und wie man eines wird.",
 };
 
 /**
@@ -42,7 +41,7 @@ export default function MembersPage() {
             as="h1"
             label="Mitgliederbereich"
             heading="Anmelden"
-            lede="Der Bereich für alle, die dabei sind. Zugangsdaten bekommst du von uns persönlich."
+            lede="Nur für Mitglieder. Deine Zugangsdaten bekommst du direkt von uns."
           />
 
           <Reveal delay={220}>
@@ -61,7 +60,7 @@ export default function MembersPage() {
           <SectionHeader
             label="Noch nicht dabei"
             heading="Mitglied werden"
-            lede="Wir sind bewusst wenige und nehmen nicht jeden. So läuft es:"
+            lede="Wir bleiben gern eine kleine Runde. Darum lernen wir uns zuerst kennen, und das geht so:"
           />
 
           <div className="mx-auto mt-14 grid max-w-5xl gap-12 sm:grid-cols-3 sm:gap-10">

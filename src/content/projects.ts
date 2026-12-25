@@ -50,7 +50,7 @@ export const STATUS_LABELS: Record<ProjectStatus, string> = {
   laufend: "Laufend",
   erhaeltlich: "Erhältlich",
   bald: "Bald erhältlich",
-  "coming-soon": "Coming soon",
+  "coming-soon": "In Planung",
 };
 
 /** Ein Bild – nur der Pfad, oder Pfad mit Unterschrift. */
@@ -131,78 +131,78 @@ export const projects: Project[] = [
     tagline: "Haselnusssträucher, mit Trüffel geimpft",
     status: "laufend",
     summary:
-      "Unser erstes Projekt. Haselnusssträucher, an den Wurzeln mit Trüffelpilz " +
-      "geimpft, von Hand gesetzt – und ein Ergebnis, auf das wir Jahre warten.",
+      "Wir haben Haselnusssträucher gepflanzt, an deren Wurzeln irgendwann " +
+      "Trüffel wachsen sollen. Irgendwann heisst: in ein paar Jahren.",
     hero: "/images/projekte/trueffelplantage/hero.jpg",
     heroWide: "/images/projekte/trueffelplantage/hero-breit.jpg",
-    intro: "Trüffel belohnen keine Ungeduld. Genau deshalb standen sie am Anfang.",
+    intro: "Unser erstes Projekt, und gleich eines, bei dem jahrelang nichts passiert.",
     about: [
-      "Wir wollten kein Projekt, das man an einem Wochenende abhaken kann. Eine Trüffelplantage ist das Gegenteil: Zwischen dem Setzen und der ersten Ernte liegen Jahre, in denen es nichts zu feiern gibt – und in denen man trotzdem regelmässig hinfahren muss. Wer da dranbleibt, meint es ernst.",
-      "Was da auf dem Hang wächst, sind übrigens keine Trüffel, sondern Haselnusssträucher. Ihre Wurzeln sind mit dem Trüffelpilz geimpft; der Pilz lebt mit dem Strauch, und irgendwann, wenn alles stimmt, wächst unter der Erde das, worauf wir warten. Wann genau, sagt einem niemand. Man erfährt es, wenn man gräbt.",
+      "Für den Anfang hätte es auch etwas Einfacheres gegeben, ein Grillfest zum Beispiel. Wir haben uns für eine Trüffelplantage entschieden. Zwischen Pflanzen und Ernte liegen da mehrere Jahre, und hinfahren muss man trotzdem ständig. Aussteigen nach dem ersten Sommer gilt also nicht.",
+      "Zu sehen sind vorerst nur Haselnusssträucher. Ihre Wurzeln sind mit dem Trüffelpilz geimpft, und wenn Boden und Wetter mitspielen, wachsen dort unten irgendwann Trüffel. Wann genau, kann einem niemand sagen. Wir haben gefragt.",
     ],
     aside: {
       label: "Nebenbei",
       text:
-        "Am Pflanztag hat sich jeder von uns einen Strauch ausgesucht. Seither gehört er ihm – zumindest in der Diskussion. Bei jedem Besuch wird verglichen: Wessen Strauch hat mehr Blätter, wessen lässt sie hängen, wer hat beim letzten Mal zu wenig gegossen. Wissenschaftlich ist das wertlos. Unterhaltsam ist es sehr.",
+        "Am Pflanztag hat sich jeder einen Strauch ausgesucht, und seither gehört er ihm. Bei jedem Besuch wird verglichen, wer mehr Blätter hat. Der mit dem kleinsten Strauch sagt dann jeweils, es komme auf die Wurzeln an.",
     },
     facts: [
       { label: "Ort", value: "Graubünden" },
       { label: "Pflanzen", value: "Haselnuss, mit Trüffel geimpft" },
       { label: "Gepflanzt", value: "April 2026" },
-      { label: "Horizont", value: "Mehrere Jahre" },
+      { label: "Ernte", value: "In ein paar Jahren, hoffentlich" },
     ],
     updates: [
       {
         date: "2026-10-10",
         title: "Bereit für den Winter",
         body: [
-          "Die Sträucher verlieren ihre letzten Blätter, und wir sind noch einmal oben, bevor der Schnee kommt: Gras und Unkraut weg, Vlies richten, Kokosscheibe um den Stamm.",
-          "Der erste Sommer ist geschafft, jetzt kommt der erste Winter. Verglichen wird wieder im Frühling.",
+          "Bevor der Schnee kommt, sind wir nochmals hochgefahren. Gras und Unkraut sind weg, das Vlies ist gerichtet, und um den Stamm liegt jetzt eine Kokosscheibe. Die Sträucher haben damit wärmere Füsse als wir.",
+          "Der erste Sommer ist geschafft, jetzt kommt der erste Winter. Wer den schönsten Strauch hat, klären wir im Frühling wieder.",
         ],
         images: [
           {
             src: "/images/projekte/trueffelplantage/2026-10-10-01.jpg",
-            caption: "Oktober auf der Plantage.",
+            caption: "Die Plantage im Oktober, kurz vor der Winterpause.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-10-10-02.jpg",
-            caption: "Jäten, richten, weiter zum nächsten Strauch.",
+            caption: "Jäten geht auf den Rücken, der Strauch weiss es hoffentlich zu schätzen.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-10-10-03.jpg",
-            caption: "Eingewintert, mit Kokosscheibe und den letzten Blättern.",
+            caption: "Kokosscheibe drauf, fertig. Bis im Frühling.",
           },
         ],
       },
       {
         date: "2026-08-08",
-        title: "Noch einmal Wasser",
+        title: "Schon wieder giessen",
         body: [
-          "Der Sommer hat nicht aufgehört. Das Gras ist braun, die Sträucher stehen im Vlies und warten auf jeden Liter. Also wieder rauf mit der Kanne – diesmal reicht einer, die anderen hatten gute Ausreden.",
-          "Die Sträucher halten durch. Wir auch.",
+          "Der Sommer hört nicht auf und das Gras ist braun, also wieder hoch mit der Kanne. Einer giesst, einer fotografiert, der Rest hatte sehr gute Ausreden.",
+          "Den Sträuchern geht es gut. Der Wiese weniger.",
         ],
         images: [
           {
             src: "/images/projekte/trueffelplantage/2026-08-08-01.jpg",
-            caption: "August, braunes Gras, eine Giesskanne. Der Strauch ist froh.",
+            caption: "Beim eigenen Strauch wird gern etwas grosszügiger gegossen.",
           },
         ],
       },
       {
         date: "2026-07-11",
-        title: "Der heisse Sommer",
+        title: "Es ist heiss, also giessen wir",
         body: [
-          "Es ist heiss, seit Wochen, und ein Haselnussstrauch im ersten Jahr hat noch keine tiefen Wurzeln. Also giessen. Nicht einmal – immer wieder. Man fährt hoch, schleppt Wasser, hebt das Vlies, schaut nach.",
-          "Meistens sieht es gut aus. Manchmal sieht es so aus, als hätte der Strauch des Kollegen weniger Wasser bekommen als der eigene. Sagt man aber nicht. Oder doch.",
+          "Ein Haselnussstrauch hat im ersten Jahr noch kaum Wurzeln, und seit Wochen ist es heiss. Also fahren wir immer wieder hoch, schleppen Wasser und schauen unters Vlies.",
+          "Meistens sieht es gut aus. Manchmal ist ein Strauch auffällig nass und der daneben auffällig trocken. Es war dann natürlich keiner.",
         ],
         images: [
           {
             src: "/images/projekte/trueffelplantage/2026-07-11-01.jpg",
-            caption: "Die Sträucher im Vlies, zwei von uns am Nachsehen.",
+            caption: "Die Sträucher im Vlies, zwei von uns beim Nachschauen.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-07-11-02.jpg",
-            caption: "Vlies hoch, Kanne rein, schauen, ob er noch lebt. Er lebt.",
+            caption: "Kurze Kontrolle, ob er noch lebt. Tut er.",
           },
         ],
       },
@@ -210,17 +210,17 @@ export const projects: Project[] = [
         date: "2026-05-14",
         title: "Erster Kontrollgang",
         body: [
-          "Sechs Wochen nach dem Pflanzen: Die Wiese blüht, als hätte sie es eilig, und jeder Strauch steht in seinem Vlies – ein weisser Mantel gegen Wind, Wild und Übermut. Von aussen sieht die Plantage aus wie eine Reihe kleiner Zelte.",
-          "Von innen sieht es aus wie Hoffnung: grüne Blätter, die es ernst meinen.",
+          "Sechs Wochen nach dem Pflanzen blüht die ganze Wiese, und jeder Strauch steht in seinem Vlies. Von weitem sieht das aus wie ein sehr kleiner Campingplatz.",
+          "Unter dem Vlies ist es grün. Wir waren selbst ein bisschen überrascht.",
         ],
         images: [
           {
             src: "/images/projekte/trueffelplantage/2026-05-14-01.jpg",
-            caption: "Blick ins Vlies: Er lebt, er treibt, er hat Ambitionen.",
+            caption: "Blick ins Zelt: Er treibt aus.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-05-14-02.jpg",
-            caption: "Kontrollgang mit Margeriten.",
+            caption: "Einer kontrolliert, einer pflückt Blumen.",
           },
         ],
       },
@@ -228,14 +228,14 @@ export const projects: Project[] = [
         date: "2026-04-04",
         title: "Gepflanzt",
         body: [
-          "Ein Samstag im April, Schnee noch auf den Bergen, der Boden gerade weich genug. Im Korb: Haselnusssträucher, kaum kniehoch, an den Wurzeln mit Trüffelpilz geimpft. Dazu Spaten, Pfähle, Vlies – und drei Männer, die vorher noch nie eine Trüffelplantage angelegt haben.",
-          "Loch graben, Strauch rein, Pfahl daneben, Erde fest, giessen. Klingt einfach, ist es auch – nur dass man bei jedem Strauch weiss, dass man ihn die nächsten Jahre wiedersehen wird. Am Schluss hat sich jeder einen ausgesucht. Seither ist es persönlich.",
-          "Ernte: frühestens in ein paar Jahren. Es gibt Projekte, bei denen man am Abend etwas in der Hand hat. Dieses ist keines davon. Genau deshalb.",
+          "Ein Samstag im April, auf den Bergen liegt noch Schnee. Wir haben junge Haselnusssträucher, Spaten und Pfähle dabei, und keiner von uns hat so etwas schon einmal gemacht.",
+          "Loch graben, Strauch rein, Pfahl daneben, angiessen. Das geht einfacher als gedacht. Am Schluss hat sich jeder einen Strauch ausgesucht, und damit war es mit der Ruhe vorbei.",
+          "Ernten können wir frühestens in ein paar Jahren. Bis dahin gibt es hier vor allem Fotos von Sträuchern.",
         ],
         images: [
           {
             src: "/images/projekte/trueffelplantage/2026-04-04-01.jpg",
-            caption: "Spaten, Pfähle, Vlies – und im Korb die Hauptdarsteller.",
+            caption: "Alles dabei. Jetzt müssten wir nur noch wissen, wie es geht.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-04-04-02.jpg",
@@ -243,15 +243,15 @@ export const projects: Project[] = [
           },
           {
             src: "/images/projekte/trueffelplantage/2026-04-04-03.jpg",
-            caption: "Der erste steht. Kniehoch, zwischen zwei Pfählen, mit Etikett.",
+            caption: "Der erste steht. Das Etikett haben wir vorsichtshalber drangelassen.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-04-04-04.jpg",
-            caption: "Drei Männer, eine Giesskanne, viel Zuversicht.",
+            caption: "Geschafft. Die Giesskanne durfte mit aufs Bild.",
           },
           {
             src: "/images/projekte/trueffelplantage/2026-04-04-05.jpg",
-            caption: "Die ersten Blätter. Der Umzug ist gut gegangen.",
+            caption: "Die ersten Blätter. Wir nehmen das als Kompliment.",
           },
         ],
       },
@@ -265,16 +265,15 @@ export const projects: Project[] = [
     tagline: "Von Hand gepresst, nur noch wenige da",
     status: "erhaeltlich",
     summary:
-      "Ein Tag in der Mosterei: vormittags Äpfel gelesen, nachmittags nach " +
-      "alter Art gepresst. Jetzt erhältlich – der Erlös geht in die Clubkasse.",
+      "Am Morgen Äpfel aufgelesen, am Nachmittag gepresst. Den Most kannst du " +
+      "kaufen, das Geld geht in die Clubkasse.",
     hero: "/images/projekte/most/hero.jpg",
     heroWide: "/images/projekte/most/hero-breit.jpg",
     intro:
-      "Am Morgen auf der Wiese, am Nachmittag an der Presse. Ein Tag, an dem " +
-      "niemand aufs Handy geschaut hat.",
+      "Am Morgen noch am Baum, am Abend schon im Beutel.",
     about: [
-      "Ein Samstag in einer Mosterei: vormittags Äpfel gelesen, nachmittags nach alter Art gepresst – Handarbeit, bei der man sieht und riecht, was passiert. Am Abend stand da etwas, das vorher nicht existiert hat.",
-      "Den Most verkaufen wir als Club, der Erlös fliesst in die Kasse und damit ins nächste Projekt. Und nebenbei: Wer stundenlang nebeneinander Äpfel schleppt, redet anders miteinander als am Tisch. Das war der eigentliche Grund.",
+      "Einen Samstag lang haben wir Äpfel aufgelesen und in einer Mosterei selber gepresst, an einer Presse, die deutlich mehr Erfahrung hat als wir.",
+      "Was wir damit verdienen, geht in die Clubkasse und von dort ins nächste Projekt. Wer unseren Most trinkt, ist also mitschuldig an allem, was uns noch einfällt.",
     ],
     facts: [
       { label: "Machart", value: "Von Hand gepresst" },
@@ -284,8 +283,8 @@ export const projects: Project[] = [
     // Stelle. Das Formular und die E-Mail rechnen nichts nach.
     order: {
       lede:
-        "Es hat nur noch wenige. Sag uns, wie viele du willst – wir melden " +
-        "uns mit allem Weiteren. Keine Vorauszahlung, kein Shop.",
+        "Es hat nur noch wenige. Sag uns, wie viele du willst, und wir melden " +
+        "uns bei dir. Vorauszahlen musst du nichts.",
       facts: [
         { label: "Gebinde", value: "5-Liter-Container" },
         { label: "Preis", value: "20 Franken" },
@@ -297,8 +296,8 @@ export const projects: Project[] = [
         date: "2026-12-25",
         title: "Nur noch wenige übrig",
         body: [
-          "Danke an alle Mostliebhaber für eure Unterstützung! Mit jedem Container füllt ihr die Clubkasse und helft beim nächsten Projekt mit.",
-          "Jetzt sind nur noch wenige 5-Liter-Container da. Wenn du unseren Most liebst, schlag zu, bevor alles weg ist. Bestellen kannst du ihn oben auf dieser Seite.",
+          "Danke an alle Mostliebhaber für die Unterstützung! Was ihr bezahlt habt, liegt in der Clubkasse und wartet aufs nächste Projekt.",
+          "Ein paar 5-Liter-Container haben wir noch. Wenn du unseren Most magst, bestell ihn jetzt oben auf dieser Seite. Danach trinken wir alle wieder Wasser.",
         ],
         images: [],
       },
@@ -307,13 +306,13 @@ export const projects: Project[] = [
         date: "2026-09-08",
         title: "Abgefüllt",
         body: [
-          "Etikett drauf, Kisten gepackt, zurück über die Kantonsgrenze. Der Most steht jetzt da, wo er hingehört – in Graubünden.",
-          "Ab sofort erhältlich. Bestellen kannst du ihn oben auf dieser Seite.",
+          "Etikett drauf, Kisten ins Auto und zurück über die Kantonsgrenze. Der Most ist da.",
+          "Ab sofort kannst du ihn oben auf dieser Seite bestellen.",
         ],
         images: [
           {
             src: "/images/projekte/most/2026-09-08-01.jpg",
-            caption: "Zurück in Graubünden – die Kisten auf dem Steinbock.",
+            caption: "Der Steinbock passt auf die Kisten auf.",
           },
         ],
       },
@@ -325,50 +324,49 @@ export const projects: Project[] = [
         date: "2026-09-05",
         title: "Ein Tag in der Mosterei",
         body: [
-          "Ein Samstag im September, in zwei Hälften: vormittags auf der Wiese, nachmittags an der Presse.",
+          "Ein Samstag im September, der für alle etwas zu früh angefangen hat.",
         ],
         images: [],
         parts: [
           {
-            title: "Vormittag – Äpfel lesen",
+            title: "Vormittag: Äpfel auflesen",
             body: [
-              "Der Wecker war unangenehm früh, das Wetter unentschieden. Trotzdem standen alle da.",
-              "Äpfel lesen ist eine Arbeit, die niemanden beeindruckt: bücken, aufheben, Kiste füllen, nächste Kiste. Einer auf der Leiter, die anderen darunter. Nach zwei Stunden tut der Rücken weh – und trotzdem hat keiner aufgehört zu lachen. Ein richtiger Krampf, und genau deshalb hat es Spass gemacht.",
+              "Äpfel auflesen klingt gemütlich. Nach zwei Stunden bücken, aufheben und Kisten schleppen war es ein richtiger Krampf. Lustig hatten wir es trotzdem, vor allem unter der Leiter, wo die guten Ratschläge herkamen.",
             ],
             images: [
               {
                 src: "/images/projekte/most/2026-09-05-01.jpg",
-                caption: "Ganz oben hängen die besten – sagt der auf der Leiter.",
+                caption: "Einer pflückt, zwei wissen es besser.",
               },
               {
                 src: "/images/projekte/most/2026-09-05-02.jpg",
-                caption: "Der Obstgarten über der Stadt, der Himmel noch unentschieden.",
+                caption: "Arbeitsplatz mit Aussicht.",
               },
               {
                 src: "/images/projekte/most/2026-09-05-03.jpg",
-                caption: "Kiste um Kiste. Was am Boden lag, kam auch mit.",
+                caption: "Schön sein mussten die Äpfel zum Glück nicht.",
               },
             ],
           },
           {
-            title: "Nachmittag – an der Presse",
+            title: "Nachmittag: an der Presse",
             body: [
-              "Kofferraum voll, ab in die Mosterei. Die Äpfel werden gewaschen und gemahlen, die Maische kommt ins Tuch, Schicht um Schicht, dann drückt die Presse. Was unten herausläuft, ist erstaunlich viel – und schmeckt nach dem Vormittag.",
-              "Am Abend stand der Most da: in Beuteln, in Kisten, bereit für den Weg nach Graubünden.",
-              "Ein Dank an die Mosterei, die uns ihre Presse, ihren Platz und ihre Geduld überlassen hat. Ohne sie gäbe es diesen Most nicht.",
+              "Dann alles in den Kofferraum und ab in die Mosterei. Dort werden die Äpfel gewaschen, gemahlen und in Tücher gepackt, und dann drückt die Presse. Unten läuft erstaunlich viel Saft heraus.",
+              "Am Abend standen wir vor Kisten voller Most und waren ziemlich stolz.",
+              "Danke an die Mosterei für die Presse, den Platz und vor allem für die Geduld mit uns.",
             ],
             images: [
               {
                 src: "/images/projekte/most/2026-09-05-06.jpg",
-                caption: "Die Presse der Mosterei.",
+                caption: "Die Presse, bevor wir drankamen.",
               },
               {
                 src: "/images/projekte/most/2026-09-05-07.jpg",
-                caption: "Die Maische kommt ins Tuch, Schicht um Schicht.",
+                caption: "Die gemahlenen Äpfel kommen ins Tuch. Handschuhe empfohlen.",
               },
               {
                 src: "/images/projekte/most/2026-09-05-09.jpg",
-                caption: "Am Abend: der Most, abgefüllt und kistenweise.",
+                caption: "Fertig. Und ja, wir haben schon probiert.",
               },
             ],
           },
@@ -385,8 +383,8 @@ export const projects: Project[] = [
     tagline: "Kommt 2027",
     status: "coming-soon",
     summary:
-      "Ideen haben wir bereits viele. Welche davon es wird, verraten wir, " +
-      "sobald es so weit ist.",
+      "Ideen haben wir schon viele, einige davon sind sogar gut. Welche es " +
+      "wird, sagen wir dir, sobald wir uns geeinigt haben.",
     teaser: "2027",
     intro: "",
     about: [],
@@ -454,26 +452,26 @@ export function latestUpdate(): UpdateWithProject | null {
 export const criteria: { title: string; body: string }[] = [
   {
     title: "Sinnvoll",
-    body: "Am Ende soll etwas dastehen, das jemand braucht oder das bleibt.",
+    body: "Am Schluss soll etwas da sein, das jemand brauchen kann. Oder wenigstens trinken.",
   },
   {
     title: "Nachhaltig",
-    body: "Gedacht für Jahre, nicht für ein Wochenende. Und wenn es doch kurz ist, dann ohne Schaden für Ort und Leute.",
+    body: "Wir denken lieber in Jahren als in Wochenenden. Und wo wir waren, soll es nachher nicht schlechter aussehen als vorher.",
   },
   {
     title: "Macht Freude",
-    body: "Wir machen das freiwillig und nach Feierabend. Wenn es keinen Spass macht, machen wir es nicht – so einfach.",
+    body: "Wir machen das nach Feierabend und verdienen nichts daran. Dann soll es wenigstens Spass machen.",
   },
   {
     title: "Mit Leidenschaft",
-    body: "Mindestens einer von uns muss dafür brennen. Sonst trägt es niemand durch die zähe Phase, und die kommt immer.",
+    body: "Mindestens einer muss Feuer und Flamme sein. Er zieht die anderen mit, wenn im Hochsommer keiner mehr giessen will.",
   },
   {
     title: "Etwas Neues",
-    body: "Wir wollen dabei etwas lernen, das wir vorher nicht konnten. Trüffel setzen konnte vorher auch keiner.",
+    body: "Es muss etwas dabei sein, das noch keiner von uns kann. Das war bis jetzt nie ein Problem.",
   },
   {
     title: "Weg vom Alltag",
-    body: "Idealerweise hat es nichts mit dem zu tun, womit wir unser Geld verdienen. Der Kopf soll anders arbeiten als im Büro.",
+    body: "Nach Muskelkater darf es sich anfühlen, nach Büro nicht.",
   },
 ];

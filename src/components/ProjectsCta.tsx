@@ -13,8 +13,8 @@ export default function ProjectsCta() {
       <Container>
         <SectionHeader
           label="Sei dabei!"
-          heading="Dabei sein – oder selbst etwas anstossen?"
-          lede="Wenn du bei einem Projekt mitanpacken willst oder eine Idee hast, die zu uns passt: melde dich bei uns."
+          heading="Mithelfen oder selbst eine Idee?"
+          lede="Du willst mitanpacken oder hast einen Vorschlag, der uns den nächsten Sommer kostet? Beides willkommen."
           action={
             <OutlineButton href="/kontakt" tone="light">
               Melde dich

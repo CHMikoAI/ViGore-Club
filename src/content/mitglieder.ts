@@ -11,14 +11,14 @@
 export const applicationSteps: { title: string; body: string }[] = [
   {
     title: "Du schreibst uns",
-    body: "Wer du bist, was dich hierher bringt, was du anpacken willst. Ein paar ehrliche Sätze – kein Lebenslauf.",
+    body: "Wer du bist und was du gern anpacken würdest. Ein paar Sätze genügen, ein Lebenslauf macht uns eher nervös.",
   },
   {
     title: "Wir lernen uns kennen",
-    body: "Wir melden uns persönlich und treffen uns. Am liebsten bei einem Projekt, nicht im Sitzungszimmer.",
+    body: "Am liebsten gleich bei einem Projekt. Zieh etwas an, das dreckig werden darf.",
   },
   {
     title: "Dann entscheiden beide",
-    body: "Passt es für dich und für uns, bist du dabei. Wenn nicht, sagen wir es dir ehrlich – und du uns auch.",
+    body: "Passt es, bist du dabei. Passt es nicht, sagen wir uns das wie Erwachsene.",
   },
 ];

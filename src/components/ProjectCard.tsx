@@ -16,7 +16,7 @@ import {
  *
  * Projekte ohne eigene Seite (Status "coming-soon") sind auf den ersten Blick
  * als „noch nicht" erkennbar: das Bild ist entsättigt und aufgehellt, mitten
- * darauf steht das Ornament „Coming soon", der Rahmen ist gestrichelt wie bei
+ * darauf steht das Ornament „In Planung", der Rahmen ist gestrichelt wie bei
  * den Bildplatzhaltern. Die Karte ist kein Link und hebt sich beim Überfahren
  * nicht.
  *
@@ -56,7 +56,7 @@ export default function ProjectCard({
               <div className="absolute inset-0 flex items-center justify-center bg-cream/60">
                 <div className="ornament">
                   <span aria-hidden className="ornament-rule ornament-rule--left" />
-                  <span className="eyebrow text-espresso">Coming soon</span>
+                  <span className="eyebrow text-espresso">In Planung</span>
                   <span aria-hidden className="ornament-rule ornament-rule--right" />
                 </div>
               </div>

@@ -78,7 +78,7 @@ export default function HomePage() {
             number="01"
             label="Der Club"
             heading="Männer reden anders, wenn sie nebeneinander arbeiten."
-            lede="Deshalb reden wir nicht über Zusammenhalt. Wir setzen eine Trüffelplantage, pressen Most, nehmen uns das Nächste vor. Was dabei zwischen uns entsteht, lässt sich schlecht planen und noch schlechter erklären – es hält trotzdem."
+            lede="Am Tisch sagen alle, es laufe gut. Nach zwei Stunden Äpfel auflesen kommt meistens noch etwas nach. Darum haben wir immer ein Projekt am Laufen."
           />
 
           <div className="mx-auto mt-16 grid max-w-5xl gap-12 sm:grid-cols-3 sm:gap-10">
@@ -109,7 +109,7 @@ export default function HomePage() {
             number="03"
             label="Projekte"
             heading="Woran wir gerade sind"
-            lede="Jedes Projekt führt sein eigenes Protokoll. Was zuletzt passiert ist, steht direkt dort – mit Bildern und ohne Hochglanz."
+            lede="Was wir angefangen haben und wie es läuft. Die Fotos sind alle vom Handy, das sieht man manchmal."
           />
 
           <div className="mx-auto mt-14 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -175,8 +175,8 @@ export default function HomePage() {
         <Container>
           <SectionHeader
             label="Sei dabei!"
-            heading="Bereit, Verantwortung zu übernehmen?"
-            lede="Wenn du dich in unseren Werten wiedererkennst und bereit bist, dich einzubringen, dann melde dich bei uns."
+            heading="Lust mitzumachen?"
+            lede="Schreib uns kurz, wer du bist. Eine Schaufel haben wir noch übrig, den Rest besprechen wir beim Kennenlernen."
             action={
               <OutlineButton href="/kontakt/mitglied-werden" tone="light">
                 Mitglied werden

@@ -17,8 +17,8 @@ import { galleryPhotos } from "@/lib/images";
 export const metadata: Metadata = {
   title: "Der Club",
   description:
-    "Warum es den ViGORE Club gibt, wer dahintersteht und was bei uns fest " +
-    "im Kalender steht. Ein Männerclub in Graubünden.",
+    "Wer hinter dem ViGORE Club steckt, was bei uns im Kalender steht und " +
+    "warum wir lieber Trüffel pflanzen als im Stuhlkreis sitzen.",
 };
 
 /**
@@ -38,14 +38,14 @@ export default function ClubPage() {
   return (
     <>
       {/* ── Kopf ─────────────────────────────────────────────────────────
-          Kein Bild, keine lange Erzählung: drei Sätze, dann die Zahlen. */}
+          Ein kurzer Vorspann, dann die Zahlen. */}
       <Section band="cream" className="!pt-16 md:!pt-24">
         <Container>
           <SectionHeader
             as="h1"
             label="Der Club"
-            heading="Ein Ort, an dem man nichts vorspielen muss."
-            lede="Eine kleine Runde aus Graubünden – kein Verein mit Programm, kein Netzwerk mit Visitenkarten. Die meisten Männer haben Kollegen, mit denen sie über alles reden, ausser über das, was sie wirklich beschäftigt. Wir wollten einen Ort, an dem das anders läuft: ein Kreis, der Dinge gemeinsam macht und dabei ehrlich miteinander umgeht."
+            heading="Hier muss keiner so tun, als ob."
+            lede="Fast jeder hat Kollegen, mit denen er über alles redet, nur nicht über das, was ihn gerade beschäftigt. Das wollten wir ändern. Und weil wir nicht so die Typen für einen Stuhlkreis sind, pflanzen wir Trüffel."
           />
 
           <Reveal delay={220}>
@@ -167,7 +167,7 @@ export default function ClubPage() {
           <SectionHeader
             label="Sei dabei!"
             heading="Klingt nach dir?"
-            lede="Wenn du dich in unseren Werten wiedererkennst und bereit bist, dich einzubringen, dann melde dich bei uns."
+            lede="Dann melde dich. Im schlimmsten Fall trinken wir zusammen etwas und merken, dass es nicht passt."
             action={
               <OutlineButton href="/kontakt/mitglied-werden" tone="light">
                 Mitglied werden

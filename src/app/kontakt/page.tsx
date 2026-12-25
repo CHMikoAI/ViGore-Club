@@ -15,8 +15,7 @@ export default function ContactPage() {
   return (
     <>
       <p className="mb-8 text-sm leading-relaxed text-muted">
-        Ob Frage, Idee oder etwas zum Most – schreib, was du auf dem Herzen
-        hast.
+        Frage, Idee, Trüffeltipp: Schreib einfach drauflos.
       </p>
       <InquiryForm topic="club" />
     </>

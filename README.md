@@ -133,6 +133,24 @@ kommt alles – Creme, Espresso, das Messing des Akzents, die dunklen Bänder.
 
 ---
 
+## So schreiben wir
+
+Damit neue Texte gleich klingen wie die alten:
+
+- **Erzählen, was passiert ist.** «Nach zwei Stunden bücken war es ein richtiger
+  Krampf» sagt mehr als «Zusammenhalt entsteht durch gemeinsame Arbeit».
+- **Trocken statt lustig.** Der Humor geht auf unsere eigenen Kosten, nie auf die
+  des Lesers. Ein Spruch pro Absatz genügt, Wortspiele lassen wir bleiben.
+- **Ernst, wo es ernst ist.** Wenn es jemandem nicht gut geht, kommt kein Witz.
+- **So schreiben, wie man redet.** Du und wir, normale Sätze, ruhig ein
+  Helvetismus. Kein Gedankenstrich in jedem zweiten Satz, kein bedeutungsvoller
+  Schlusssatz.
+- **Nicht verwenden:** exklusiv, Gemeinschaft, Mindset, persönliche Entwicklung,
+  authentisch, «mehr als nur ein Club». Einzige Ausnahme ist der Einstieg auf der
+  Startseite, der bleibt bewusst, wie er war.
+
+---
+
 ## Social Media verlinken
 
 In `src/content/site.ts` steht bei Instagram und LinkedIn aktuell `href: null`.

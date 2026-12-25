@@ -8,8 +8,8 @@ export const site = {
   /* Wird als <title>-Zusatz und in der Suchmaschine verwendet. */
   tagline: "Männerclub in Graubünden",
   description:
-    "Ein Kreis von Männern aus Graubünden. Wir nehmen uns echte Projekte vor – " +
-    "und bauen dabei ein Vertrauen auf, das trägt.",
+    "Männerclub aus Graubünden. Wir pflanzen Trüffel, pressen Most und lernen " +
+    "uns dabei besser kennen als an jedem Stammtisch.",
   /* Ohne www – so ist die Domain auf Vercel als Hauptadresse eingetragen;
      www leitet dorthin um, sobald es dort ebenfalls hinzugefügt ist. */
   url: "https://vigore-club.ch",

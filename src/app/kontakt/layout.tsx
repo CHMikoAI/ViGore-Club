@@ -23,7 +23,7 @@ export default function ContactLayout({ children }: { children: ReactNode }) {
           as="h1"
           label="Kontakt"
           heading="Schreib uns."
-          lede="Ob du Mitglied werden willst, eine Frage zu einem Projekt hast oder wissen willst, was hier eigentlich läuft: melde dich."
+          lede="Du willst mitmachen, hast eine Frage oder findest, wir machen das mit den Trüffeln falsch? Hier bist du richtig."
         />
 
         {/* Direkter Draht und Standort als Reihe über dem Formular. Auf
@@ -65,8 +65,8 @@ export default function ContactLayout({ children }: { children: ReactNode }) {
 
         <Reveal delay={340}>
           <p className="mx-auto mt-10 max-w-xl text-center text-sm leading-relaxed text-muted">
-            Wir sind wenige und lesen alles selbst. Es kann ein paar Tage dauern
-            – aber es kommt eine Antwort.
+            Wir lesen alles selbst. Dauert die Antwort ein paar Tage, stehen wir
+            wahrscheinlich gerade auf der Plantage.
           </p>
         </Reveal>
       </Container>

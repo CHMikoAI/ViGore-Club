@@ -4,8 +4,8 @@ import ApplicationForm from "@/components/ApplicationForm";
 export const metadata: Metadata = {
   title: "Mitglied werden",
   description:
-    "Bewirb dich um eine Mitgliedschaft im ViGORE Club – ein paar ehrliche " +
-    "Sätze reichen. Wir melden uns persönlich.",
+    "Bewirb dich beim ViGORE Club in Graubünden. Ein paar Sätze genügen, " +
+    "wir melden uns persönlich.",
 };
 
 /**
@@ -19,9 +19,8 @@ export default function ApplyPage() {
   return (
     <>
       <p className="mb-8 text-sm leading-relaxed text-muted">
-        Kein Lebenslauf, keine Formalitäten. Ein paar ehrliche Sätze reichen –
-        wir melden uns und lernen uns kennen, bevor irgendjemand etwas
-        entscheidet.
+        Schreib so, wie du auch reden würdest. Wir melden uns, und dann lernen
+        wir uns zuerst einmal kennen.
       </p>
       <ApplicationForm />
     </>

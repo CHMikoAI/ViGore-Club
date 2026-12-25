@@ -61,8 +61,8 @@ export default function ApplicationForm() {
   if (state === "sent") {
     return (
       <SentNotice title="Angekommen.">
-        Danke für deine Bewerbung. Wir lesen sie alle selbst und melden uns
-        persönlich bei dir – das kann ein paar Tage dauern.
+        Danke für deine Bewerbung! Wir lesen sie alle und melden uns persönlich
+        bei dir. Gib uns ein paar Tage.
       </SentNotice>
     );
   }
@@ -147,7 +147,7 @@ export default function ApplicationForm() {
           rows={6}
           required
           maxLength={4000}
-          placeholder="Was dich hierher bringt, was du anpacken willst, was du dir vom Club erhoffst. Ehrlich reicht."
+          placeholder="Wer bist du, was packst du gern an und warum gerade bei uns?"
           className={`${FIELD} mt-2 resize-y`}
         />
       </div>
@@ -179,7 +179,7 @@ export default function ApplicationForm() {
         <span>
           Ich habe gelesen,{" "}
           <Link href="/club#fuer-wen" className="link-quiet text-on-surface">
-            für wen der Club ist – und für wen nicht
+            für wen der Club passt und für wen eher nicht
           </Link>
           .
         </span>

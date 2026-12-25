@@ -61,14 +61,12 @@ export default function InquiryForm({ topic = "club" }: { topic?: Topic }) {
   if (state === "sent") {
     return order ? (
       <SentNotice title="Bestellt.">
-        Danke – wir melden uns persönlich wegen Lieferung und Bezahlung. Wir
-        sind ein kleiner Club und lesen alles selbst, das kann also ein paar
-        Tage dauern.
+        Danke! Wir melden uns wegen Lieferung und Bezahlung. Gib uns ein paar
+        Tage, bei uns liefern die Chefs noch selbst.
       </SentNotice>
     ) : (
       <SentNotice title="Angekommen.">
-        Danke für deine Nachricht – wir melden uns. Wir sind ein kleiner Club
-        und lesen alles selbst, das kann also ein paar Tage dauern.
+        Danke für deine Nachricht! Wir melden uns in den nächsten Tagen.
       </SentNotice>
     );
   }
@@ -160,8 +158,8 @@ export default function InquiryForm({ topic = "club" }: { topic?: Topic }) {
           maxLength={4000}
           placeholder={
             order
-              ? "Wunschtermin, Abholung statt Lieferung – alles, was wir wissen sollten."
-              : "Deine Frage, deine Idee – oder was du sonst loswerden willst."
+              ? "Wunschtermin, lieber abholen, Hund im Garten: alles, was wir wissen sollten."
+              : "Was möchtest du loswerden?"
           }
           className={`${FIELD} mt-2 resize-y`}
         />

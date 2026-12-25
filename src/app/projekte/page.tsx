@@ -14,9 +14,8 @@ import { criteria, projects } from "@/content/projects";
 export const metadata: Metadata = {
   title: "Projekte",
   description:
-    "Woran der ViGORE Club gerade arbeitet: eine Trüffelplantage in " +
-    "Graubünden, selbst gepresster Most und viele Ideen für 2027. " +
-    "Plus: was ein Projekt bei uns erfüllen muss.",
+    "Eine Trüffelplantage in Graubünden, selbst gepresster Most und viele " +
+    "Ideen für 2027: woran der ViGORE Club gerade ist.",
 };
 
 /**
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
  *   01 Aktuelles  Das neueste Update über alle Projekte hinweg (LatestUpdate,
  *                 wortgleich mit der Startseite)
  *   02 Projekte   Alle Vorhaben als Karten
- *   03 Kriterien  Woran wir neue Ideen messen
+ *   03 Kriterien  Was ein Projekt können muss
  *   Schluss       Dabei sein – oder selbst etwas anstossen
  *
  * Bänder: Creme, Tiefdunkel, Creme, Papier, Espresso.
@@ -39,8 +38,8 @@ export default function ProjectsPage() {
       {/* ── Kopf ─────────────────────────────────────────────────────────── */}
       <PageHeader
         eyebrow="Projekte"
-        title="Gemeinsame Projekte sind unsere Identität."
-        lede="Weil Vertrauen nicht am Tisch entsteht, sondern beim Arbeiten: wenn man nebeneinander steht, die Hände beschäftigt sind und keiner eine Rolle spielen muss. Das Ergebnis ist schön. Der eigentliche Ertrag ist das, was dabei zwischen uns passiert."
+        title="Ohne Projekte wären wir ein Stammtisch."
+        lede="Nichts gegen Stammtische. Aber beim Arbeiten lernt man sich besser kennen, und am Schluss hat man erst noch etwas in der Hand. Meistens Erde."
       />
 
       {/* ── Aktuelles ────────────────────────────────────────────────── */}
@@ -53,7 +52,7 @@ export default function ProjectsPage() {
             number="02"
             label="Alle Projekte"
             heading="Woran wir gerade sind"
-            lede="Jedes Projekt führt sein eigenes Protokoll. Was zuletzt passiert ist, steht direkt dort – mit Bildern und ohne Hochglanz."
+            lede="Bei jedem Projekt steht der ganze Verlauf, vom ersten Loch bis zur neusten Ausrede."
           />
 
           <div className="mx-auto mt-14 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -76,8 +75,8 @@ export default function ProjectsPage() {
           <SectionHeader
             number="03"
             label="Kriterien"
-            heading="Woran wir neue Ideen messen"
-            lede="Nicht jede Idee wird ein Projekt. Damit eine durchkommt, muss sie zu dem passen, worauf wir uns verlassen – und zu dem, was uns Freude macht."
+            heading="Was ein Projekt können muss"
+            lede="Ideen haben wir mehr als freie Wochenenden. Darum muss jede zuerst hier durch."
           />
 
           <ValueGrid values={criteria} />
