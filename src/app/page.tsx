@@ -2,6 +2,7 @@ import FitSection from "@/components/FitSection";
 import LatestUpdate from "@/components/LatestUpdate";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
+import RevealNow from "@/components/RevealNow";
 import StructuredData from "@/components/StructuredData";
 import ValueGrid from "@/components/ValueGrid";
 import {
@@ -44,34 +45,28 @@ export default function HomePage() {
       {/* ── Hero · Ansprache ──────────────────────────────────────────────── */}
       <section className="band-espresso flex min-h-[max(650px,90svh)] items-center short:min-h-0">
         <Container className="py-24 text-center short:py-12">
-          <Reveal>
+          <RevealNow>
             <div className="ornament">
               <span aria-hidden className="ornament-rule ornament-rule--left" />
               <p className="eyebrow">Männerclub in Graubünden</p>
               <span aria-hidden className="ornament-rule ornament-rule--right" />
             </div>
-          </Reveal>
 
-          <Reveal delay={140}>
             <h1 className="display-hero mx-auto mt-8 max-w-4xl text-cream">
               Ein Kreis von Männern, die Verantwortung übernehmen.
             </h1>
-          </Reveal>
 
-          <Reveal delay={300}>
             <p className="mx-auto mt-7 max-w-2xl text-lg text-cream/80 md:text-xl">
               ViGORE Club ist eine exklusive Gemeinschaft für Stärke, Klarheit
               und persönliche Entwicklung.
             </p>
-          </Reveal>
 
-          <Reveal delay={440}>
             <div className="mt-11 flex justify-center">
               <OutlineButton href="/kontakt/mitglied-werden" tone="light">
                 Mitglied werden
               </OutlineButton>
             </div>
-          </Reveal>
+          </RevealNow>
         </Container>
       </section>
 

@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
     // visitors get one that is already there.
     deviceSizes: [480, 640, 828, 1080, 1440, 1920],
     imageSizes: [96, 192, 288, 384],
+    // AVIF looks the same at roughly two thirds of the size. Browsers that do
+    // not know it get WebP.
+    formats: ["image/avif", "image/webp"],
+    // 60 for photos on the page, 75 for the enlarged view (Gallery.tsx).
+    qualities: [60, 75],
     // Keep generated images for 31 days instead of 4 hours. With few visitors
     // almost everyone would otherwise wait for a fresh one. Replacing a file
     // under the same name still works: a new deployment picks it up.

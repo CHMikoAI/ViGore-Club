@@ -46,7 +46,7 @@ export default function ProjectCard({
                 alt={project.heroAlt ?? project.title}
                 ratio="4/5"
                 reveal={false}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 21rem"
+                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 1024px) 50vw, 21rem"
               />
             </div>
 

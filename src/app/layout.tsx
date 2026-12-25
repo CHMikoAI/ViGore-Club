@@ -68,9 +68,7 @@ export default function RootLayout({
         </a>
 
         <SiteHeader />
-        <main id="inhalt" className="page-in">
-          {children}
-        </main>
+        <main id="inhalt">{children}</main>
         <SiteFooter />
 
         {/* Vercel Web Analytics zählt Seitenaufrufe, Speed Insights misst die

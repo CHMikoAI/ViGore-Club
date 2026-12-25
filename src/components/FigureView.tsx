@@ -69,6 +69,9 @@ export default function FigureView({
           fill
           priority={priority}
           sizes={sizes}
+          // Auf der Seite selbst sieht man zu 75 keinen Unterschied, die Datei
+          // ist aber nur gut halb so gross. In der Vergrösserung bleibt es 75.
+          quality={60}
           className="object-cover"
         />
       </div>

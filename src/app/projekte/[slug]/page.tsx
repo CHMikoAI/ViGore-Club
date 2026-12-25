@@ -5,6 +5,7 @@ import Gallery from "@/components/Gallery";
 import InquiryForm from "@/components/InquiryForm";
 import ProjectsCta from "@/components/ProjectsCta";
 import Reveal from "@/components/Reveal";
+import RevealNow from "@/components/RevealNow";
 import StatusChip from "@/components/StatusChip";
 import StructuredData from "@/components/StructuredData";
 import { ArrowLink, Container, Section, SectionHeader } from "@/components/ui";
@@ -69,29 +70,23 @@ export default async function ProjectPage({ params }: Params) {
           steht schon über der Marke, da darf oben nicht noch viel Luft sein. */}
       <header className="bg-cream pb-12 pt-8 text-center md:pt-12">
         <Container>
-          <Reveal>
+          <RevealNow>
             <div className="flex justify-center">
               <ArrowLink href="/projekte">Alle Projekte</ArrowLink>
             </div>
-          </Reveal>
 
-          {/* Die Statusmarke sitzt zwischen den Ornamentlinien – an derselben
-              Stelle, an der sonst die Abschnittsmarke steht. */}
-          <Reveal delay={80}>
+            {/* Die Statusmarke sitzt zwischen den Ornamentlinien – an derselben
+                Stelle, an der sonst die Abschnittsmarke steht. */}
             <div className="ornament mt-4">
               <span aria-hidden className="ornament-rule ornament-rule--left" />
               <StatusChip status={project.status} />
               <span aria-hidden className="ornament-rule ornament-rule--right" />
             </div>
-          </Reveal>
 
-          <Reveal delay={140}>
             <h1 className="display-2 mx-auto mt-6 max-w-3xl">{project.title}</h1>
-          </Reveal>
 
-          <Reveal delay={200}>
             <p className="lede mx-auto mt-6 max-w-2xl">{project.intro}</p>
-          </Reveal>
+          </RevealNow>
         </Container>
       </header>
 
@@ -104,7 +99,7 @@ export default async function ProjectPage({ params }: Params) {
             ratio="21/9"
             priority
             reveal={false}
-            sizes="(max-width: 1400px) 100vw, 1400px"
+            sizes="(max-width: 768px) calc(100vw - 2.5rem), (max-width: 1400px) 100vw, 1400px"
           />
         </Container>
       ) : null}

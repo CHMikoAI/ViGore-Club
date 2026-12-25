@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Reveal from "./Reveal";
+import RevealNow from "./RevealNow";
 
 /**
  * Die wiederkehrenden Bausteine des Layouts. Wer hier etwas ändert, ändert es
@@ -91,9 +92,12 @@ export function SectionHeader({
   as?: "h1" | "h2";
   className?: string;
 }) {
+  // Der Seitenkopf steht zuoberst und muss sofort da sein (RevealNow.tsx).
+  const Enter = Heading === "h1" ? RevealNow : Reveal;
+
   return (
     <div className={`text-center ${className}`}>
-      <Reveal>
+      <Enter>
         <div className="ornament">
           <span aria-hidden className="ornament-rule ornament-rule--left" />
           <p className="eyebrow">
@@ -102,20 +106,20 @@ export function SectionHeader({
           </p>
           <span aria-hidden className="ornament-rule ornament-rule--right" />
         </div>
-      </Reveal>
+      </Enter>
 
       {heading ? (
-        <Reveal delay={100}>
+        <Enter delay={100}>
           <Heading className="display-2 mx-auto mt-6 max-w-3xl">
             {heading}
           </Heading>
-        </Reveal>
+        </Enter>
       ) : null}
 
       {lede ? (
-        <Reveal delay={160}>
+        <Enter delay={160}>
           <p className="lede mx-auto mt-6 max-w-2xl">{lede}</p>
-        </Reveal>
+        </Enter>
       ) : null}
 
       {action ? (
